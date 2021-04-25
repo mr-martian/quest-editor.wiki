@@ -20,3 +20,24 @@ The following are things that seem really cool:
 * Plugin system set up from the beginning to enable code from different places to communicate with more than just text streams
 * Spellchecking on code
 * Queuing several edits and then applying them to a whole file
+
+
+d-us-vb (@d-us-vb)
+------
+
+My interest in this project is mostly about fixing the frustrating features of Emacs:
+* Very steep learning curve
+* Unpredictable "easy customization interface"
+* Difficult to configure
+* Elisp (Decent programming language, but difficult for beginners and not very resource efficient)
+* Better font support (but admittedly, Emacs handles this better than a lot of editors)
+
+Some ideas for how to fix these problems:
+* More intuitive defaults for whoever wants to learn it (options for MS-DOS vs. Emacs vs. Vim style standard shortcuts)
+* Keyboard layout agnosticism if people want to use ergonomic vim bindings with Dvorak or something like that.
+* Better official tutorial and documentation geared towards beginners.
+* Include by default a number of convenience features: something similar to Helm and which-key, while also including Dired and Org.
+* Provide a better customization interface that behaves more intuitively
+* Use an extension language with more procedural syntax.
+
+Ideally, to be a true competitor to Vim, it needs to load in no more than 1/4 second.
