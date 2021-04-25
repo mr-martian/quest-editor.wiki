@@ -11,6 +11,8 @@ Fonts are too constrained by the starting assumption that a sequence of discrete
 
 Once you start messing with something as basic as text rendering, it seems to me that making a new editor isn't necessarily all that much more work than fitting it into an old one, plus this gives an opportunity to fix other annoyances.
 
+Of course, in the short run, we'll almost certainly want to support existing fonts for the sake of usability.
+
 ### Assorted Exciting Ideas
 
 The following are things that seem really cool:
