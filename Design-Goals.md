@@ -40,4 +40,3 @@ Some ideas for how to fix these problems:
 * Provide a better customization interface that behaves more intuitively
 * Use an extension language with more procedural syntax.
 
-Ideally, to be a true competitor to Vim, it needs to load in no more than 1/4 second.
