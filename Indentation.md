@@ -1,0 +1,1 @@
+A cool idea: https://nickgravgaard.com/elastic-tabstops/
