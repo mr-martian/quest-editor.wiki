@@ -9,3 +9,6 @@ There are some plugins that we consider important enough to implement ourselves,
   * accessing files on a server
   * syncing across devices
   * collaborative editing
+* Buffer Interaction
+  * Arbitrary number of text entry points (cursors)
+  * setting editable text boundaries
