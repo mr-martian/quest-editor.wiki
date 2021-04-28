@@ -9,6 +9,7 @@ There are some plugins that we consider important enough to implement ourselves,
 * Hierarchical project explorer (like treemacs)
 * Org clone
 * Git porcelain
+* Tab manager
 
 # Interface
 * Network support 
