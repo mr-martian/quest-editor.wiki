@@ -43,6 +43,5 @@ Some ideas for how to fix these problems:
 * Easy access to the syntax highlighting markup AST (so you can see what the parser is actually doing, so you can set faces for Markdown and Org properly)
 
 Other (maybe) intriguing ideas:
------
 * Arbitrarily nestable tab or window groups
 
