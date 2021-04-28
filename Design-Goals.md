@@ -38,5 +38,7 @@ Some ideas for how to fix these problems:
 * Better official tutorial and documentation geared towards beginners.
 * Include by default a number of convenience features: something similar to Helm and which-key, while also including Dired and Org.
 * Provide a better customization interface that behaves more intuitively
+  * Font face priority more explicit, better warnings for conflicting styles
 * Use an extension language with more procedural syntax.
+* Easy access to the syntax highlighting markup AST (so you can see what the parser is actually doing, so you can set faces for Markdown and Org properly)
 
