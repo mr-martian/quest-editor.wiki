@@ -28,3 +28,9 @@ We're aiming to create an editor that is
 * Vim
   * Closer, but fails to be [sane](https://vi.stackexchange.com/questions/15081/how-to-make-vim-properly-render-rtl-right-to-left-languages)
 <!-- todo: Emacs -->
+* Emacs
+  * Even closer, but still not sane: designing and adjusting themes is a slow descent into madness.
+  * Reasonably confgured emacs (Helm, which-key, treemacs, Org-roam) with
+    just a few buffers is not low memory (usually ~50 MB).
+  * Highly customized emacs (like spacemacs) is not fast. 
+  
