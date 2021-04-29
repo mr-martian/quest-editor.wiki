@@ -31,17 +31,22 @@ My interest in this project is mostly about fixing the frustrating features of E
 * Difficult to configure
 * Elisp (Decent programming language, but difficult for beginners and not very resource efficient)
 * Better font support (but admittedly, Emacs handles this better than a lot of editors)
+* Single-threaded: One misbehaving extension can cause Emacs to crash. 
 
 Some ideas for how to fix these problems:
 * More intuitive defaults for whoever wants to learn it (options for MS-DOS vs. Emacs vs. Vim style standard shortcuts)
 * Keyboard layout agnosticism if people want to use ergonomic vim bindings with Dvorak or something like that.
+* Drastically improved GUI and mouse support (while maintaining 100% keyboard driven-ness), like following conventional GUI design principles.
 * Better official tutorial and documentation geared towards beginners.
-* Include by default a number of convenience features: something similar to Helm and which-key, while also including Dired and Org.
+* Include by default a number of convenience features/plugins: something similar to Treemacs, Helm and which-key, while also including Dired and Org.
 * Provide a better customization interface that behaves more intuitively
   * Font face priority more explicit, better warnings for conflicting styles
 * Use an extension language with more procedural syntax.
 * Easy access to the syntax highlighting markup AST (so you can see what the parser is actually doing, so you can set faces for Markdown and Org properly)
+* Support for multithreading and multiprocessing.
 
 Other (maybe) intriguing ideas:
 * Arbitrarily nestable tab or window groups
+* 1-to-1 command to GUI event correspondence.
+
 
