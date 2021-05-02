@@ -53,3 +53,4 @@ There are some plugins that we consider important enough to implement ourselves,
   * Streaming used for full-file access
 * Buffer Content Manipulation
   * Language Server Protocol support
+  * Debugger support
