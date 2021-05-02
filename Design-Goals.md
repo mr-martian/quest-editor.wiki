@@ -49,6 +49,7 @@ Other (maybe) intriguing ideas:
 * Arbitrarily nestable tab or window groups
 * 1-to-1 command to GUI event correspondence.
 
+<!-- TODO: the necessity of good parallelism, and tradeoffs between multiprocessing, multithreading, and user vs kernel threads for organizing program control, and ensuring a consistently smooth, no-typist-left-behind experience. -->
 
 Bee (@killerbee13, aka Fish)
 ------
