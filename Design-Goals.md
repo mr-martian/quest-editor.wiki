@@ -112,7 +112,7 @@ I committed myself to learning vim. I only had basic knowledge of vi editing
 from instances when I needed to edit something quick and easy from the command
 line. Once I started learning the power of vim I loved it. It could do
 everything emacs could, but it ran better in my terminal, loaded up faster, and
-was far more intuitive. Compare `C-x SPC, C-x r t` to `C-V, c`. Indeed, vim
+was far more intuitive. Compare `C-x SPC, C-x r t` to `C-v, c`. Indeed, vim
 proved itself to be a much more sane way of doing basic text editing tasks.
 Across the board, I started to improve my productivity by orders of magnitude
 using vim's text interactions. I learn more things about vim every day that make
