@@ -78,3 +78,93 @@ All of these problems are solvable, and in most cases solutions are well-known, 
 * "Dealing with large files is rare, but when you do it, you very quickly find all the faults in your editor's handling of them."
 * As little code should be run on startup as possible. Plugins should ideally just load their initial state from the configuration files.
 * Program state should be persistent by default, in order to prevent data loss due to crashes or other events. Non-persistence should be the exception, and justified accordingly.
+
+Richard (@CodeTriangle)
+------
+
+I have hopped around with my editors quite a bit. The first text editor I gained
+substantial experience with was emacs.  Vanilla emacs, to be precise. I
+appreciated the that it allowed me to easily and quickly perform complex text
+manipulations that I would have otherwise thought too difficult to do in one go.
+When I decided I wanted to customize emacs to be a Python IDE, I was again
+impressed with its capabilities.  When I started writing my own macros, I found
+myself rather impressed with elisp.
+
+I admire elisp for a lot of things. I like how its extensibility allows emacs to
+become a frontend for a wide variety of different applications, even though this
+power can be corrupted at times. I think that the way it thins the line between
+editor functionality and the API used to access it is brilliant (i.e. each
+keybind actually just runs an elisp function). This makes writing extensions for
+emacs very nice, and it allows you to bridge emacs knowledge with elisp
+knowledge, allowing for a smoother transition between using the editor and
+hacking the editor.
+
+I eventually fell out of favor with emacs. Sure, I could do fancy things with
+text, but it was rarely satisfying to do so. The keybindings are unweildy and
+actually force me to look at my keyboard as I'm typing, which is basically a
+sin.  I've actually heard some emacs defenders admit that remapping the control
+key is the only way to somewhat sanely use vanilla emacs. That is ridiculous.
+Common complaint, I know. But it's so common because it's so relevant.
+
+When I loaded Void onto my laptop at the start of my first semester of college,
+I committed myself to learning vim. I only had basic knowledge of vi editing
+from instances when I needed to edit something quick and easy from the command
+line. Once I started learning the power of vim I loved it. It could do
+everything emacs could, but it ran better in my terminal, loaded up faster, and
+was far more intuitive. Compare `C-x SPC, C-x r t` to `C-V, c`. Indeed, vim
+proved itself to be a much more sane way of doing basic text editing tasks.
+Across the board, I started to improve my productivity by orders of magnitude
+using vim's text interactions. I learn more things about vim every day that make
+me fall in love with its text editing more and more.
+
+But I'm not in love with vim itself.
+
+Indeed, although I love writing text in vim, I don't especially love how vim
+frames that power. In emacs, I can have many buffers open in the background
+easily and swap between them whenever it behooves me, even when that buffer may
+not be visible on the screen. I did learn that vim also supports this. I looked
+it up in the vim manual once but nothing stuck and I also remember the entire
+mode of interaction being very convoluted for something that should be obvious.
+Half of the buffers are hidden for no reason, you have to type `!` or else it
+won't leave a buffer even though it's already loaded into memory and will not
+stop being loaded into memory were you to switch to another buffer. Maybe these
+are features for some people. I find them simply annoying, and it actually
+demotivated me from even trying to make it work. That's never a good sign.
+
+I also found that I ended up butting heads with vim when trying to customize my
+keybinds. There is no way to get a list of all current keybindings. You can look
+up a specific default keybinding in the vim manual and you can get a list of
+what you've changed, but it's never actually possible to get the full picture.
+Additionally, if you press a key by mistake and want to know what you've done,
+you cannot view the lossage like you can in emacs. Small inelegancies, but
+inelegancies nonetheless.
+
+So if I like emacs' backend and vim's editing, why not use Spacemacs or Doom
+Emacs? Well, I tried both of those. I found that, even though emacs itself is
+off in its own world, these layers over emacs both take that to the extreme.
+Very little knowledge of how vanilla emacs functions is all that applicable to
+Spacemacs or Doom Emacs. Both layers are very heavy and require you to have a
+butt ton of very specialized knowledge to be proficient in them. This knowledge,
+unlike vim knowledge or, to an extent, vanilla emacs knowledge, will likely not
+be transferrable to any other program you use.  So why bother? You bother
+because evil + emacs isn't fun to set up by yourself by any means. You need to
+have a layer to take care of some of that work for you. The only layers
+available, however, are large and memory-intensive and definitely not sane. At
+this point, I went back to vim.
+
+Then there's the things neither of them do right.
+
+Why can't I make a set of variables to apply to every buffer of a specific type?
+Why do I have to use hooks in emacs and `autocmd`s in vim? Both are great if you
+want to do something more complicated, but to set a variable? Come on! Going
+further, I have never found a convenient way to apply these hooks or `autocmd`s
+to already-open buffers. Sometimes I want to set things up on the fly. Is that
+so hard to let me do that?
+
+In all likelihood this will never really matter that much speed-wise or
+performance-wise. I, however, don't care. It's an inelegant feature of both
+programs that grinds my gears.
+
+These and more flaws are what I want to see fixed. Also I like having a
+programming project for the summer that will require me to learn about a lot of
+different things that I've been itching to know more about.
