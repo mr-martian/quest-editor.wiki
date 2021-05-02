@@ -5,6 +5,8 @@ There are some plugins that we consider important enough to implement ourselves,
 # 1st Party Plugins
 * Emacs Helm clone
 * Auto-complete
+  * I would like this to either be able to plug in to an LSP or just use context clues to deduce variable names within the file.
+  * Perhaps a system to insert skeletons of commonly used structures in a language (loops, statements, functions, maybe even the main function)?
 * Which-key clone
 * Hierarchical project explorer (like treemacs)
 * Org clone
@@ -39,6 +41,8 @@ There are some plugins that we consider important enough to implement ourselves,
   * Built-in persistence with optional per-setting volatility
   * Key-value based and backed by text files (TOML?)
   * Can be used for inter-plugin communication with configuration-changed event hooks
+  * For consistency in speed of accessing settings, perhaps a tree-based map instead of a hash map?
+    * Using a B Tree or one of its variants would even allow us to cache some settings on disk and still have somewhat consistent performacne.
 * Network support 
   * accessing files on a server
   * syncing across devices
