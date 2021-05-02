@@ -18,9 +18,21 @@ There are some plugins that we consider important enough to implement ourselves,
   * Possibility to queue up multiple actions
 * Elastic tabstops
 * Intelligent/adaptive spellcheck using identifier declarations and word splitting
-* Themable identifier-hash-based coloring and rainbow brace highlighting
-* Something comparable to Notepad++ UDLs, or at least allowing highlighting from an EBNF-like input
-* Syntax-highlighting hex editor
+* Linter/formatter integration
+* Flexible highlighting engine
+  * Hierarchical, per-language token classes (i.e. String -> {SingleQuoteString, DoubleQuoteString}) for ease of theming
+  * Something comparable to Notepad++ UDLs, or at least allowing highlighting from an EBNF-like input
+  * Themable identifier-hash-based coloring and rainbow brace highlighting
+* Format-aware hex editor
+  * Decode/destructure known formats
+  * Syntax highlighting/phantom brace insertion
+* Code folding
+* Advanced editing commands
+  * Case conversion
+  * Line operations
+  * Whitespace/blank line operations
+    * Remove unnecessary whitespace (language-aware)
+  * Toggle block/line comments
 
 # Core Functionality/Plugin Interface
 * Settings database
