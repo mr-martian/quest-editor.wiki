@@ -10,8 +10,23 @@ There are some plugins that we consider important enough to implement ourselves,
 * Org clone
 * Git porcelain
 * Tab manager
+* Build system integration
+* Terminal integration
+* "Run sed expression/shell script on buffer"
+* Effective large file editing
+  * Editing operations previewed on screen before committing
+  * Possibility to queue up multiple actions
+* Elastic tabstops
+* Intelligent/adaptive spellcheck using identifier declarations and word splitting
+* Themable identifier-hash-based coloring and rainbow brace highlighting
+* Something comparable to Notepad++ UDLs, or at least allowing highlighting from an EBNF-like input
+* Syntax-highlighting hex editor
 
-# Interface
+# Core Functionality/Plugin Interface
+* Settings database
+  * Built-in persistence with optional per-setting volatility
+  * Key-value based and backed by text files (TOML?)
+  * Can be used for inter-plugin communication with configuration-changed event hooks
 * Network support 
   * accessing files on a server
   * syncing across devices
@@ -19,5 +34,10 @@ There are some plugins that we consider important enough to implement ourselves,
 * Buffer Interaction
   * Arbitrary number of text entry points (cursors)
   * setting editable text boundaries
+  * Use of a persistent rope or other such data structure as first-class data type for buffer access
+  * Piping/creating a temp file for external command
+* Large file support
+  * Only part of the file loaded in
+  * Streaming used for full-file access
 * Buffer Content Manipulation
   * Language Server Protocol support
