@@ -14,7 +14,7 @@ There are some plugins that we consider important enough to implement ourselves,
 * Tab manager
 * Build system integration
 * Terminal integration
-* "Run sed expression/shell script on buffer"
+* "Run sed expression/shell script on buffer or selected region"
 * Effective large file editing
   * Editing operations previewed on screen before committing
   * Possibility to queue up multiple actions
@@ -58,3 +58,13 @@ There are some plugins that we consider important enough to implement ourselves,
 * Buffer Content Manipulation
   * Language Server Protocol support
   * Debugger support
+* Built in generic tokenizer
+  * plugin provides a specification of token types, and the tokenizer does the rest and returns a list of tokens.
+  * not limited only to buffers, but anything Quest exposes to the user.
+
+## Finer details worth experimenting with
+* Perhaps make use of event oriented/driven design.
+* Contract based event dispatch table
+  * plugins have a contract with the core process where they promise to react when some events occur. Core adds those handlers to its default EDT, and adds any new events the plugin supports (that it or plugins that extend it emit) to the table. When an event occurs, core keeps a reference to the state of each affected open file before the plugin acts on them. core waits for a confirmation that the event was handled correctly, and if it wasn't it restores each buffer to its last stable state.
+  * Other plugins can use a plugin as a dependency, because it provides other events to the EDT, and likewise, similar contracts are made with core.
+* plugins can either live in separate kernel threads or separate processes depending on performance needs, or depending on what makes practical sense without sacrificing stability.
