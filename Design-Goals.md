@@ -48,12 +48,15 @@ Some ideas for how to fix these problems:
   * use-package is an Emacs extension to the default package management system that checks for installed packages, installs them automatically if they're missing, and prevents them from being loaded before you use them, which can speed up start time by quite a bit. but getting it set up is confusing for something that should _just work_. When you migrate to a new Android or iOS phone, it asks you if you want to reinstall all of the apps associated with your account. Instead, just have installed plugins be in your key-value config app, and it can automatically configure your instance to be exactly the way you want it regardless of underlying operating system.
 
 But don't throw the baby out with the bath water.
-There are many things that Emacs got very right:
+There are many things that Emacs got very right (and I would love to include):
 * graduated complexity
   * use as much or as little as you want. You can learn the basic editing commands and let all the major/minor mode hooks be handled by the default configuration. The experience isn't great, but it's better than Notepad or TextEdit.
   * No limits to extensibility. Why not create a window manager using Emacs as a backend? If it's the interface you're used to, and it makes you more efficient, no one can form a pragmatic argument against that (except for some technical limitations of emacs itself, which this project aims to fix).
 * Package management: 
   Even the default package manager for emacs isn't a pain. A lot of the newer packages encourage compiling from source and setting your own this, that, and the other thing, but for the vast majority of people ELPA + MELPA is very accessible, reliable (because it's curated), and pretty user friendly, all things considered. (User ratings and reviews would be nice though.)
+* The flexibility to display in a comprehensible format many kinds of data
+  * you can view and edit binaries with `hexl-mode`
+  * you can view pictures and bitmaps inline with text (extremely useful when writing papers with figures).
 
 Other (maybe) intriguing ideas:
 * Arbitrarily nestable tab or window groups
