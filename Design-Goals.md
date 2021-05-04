@@ -61,6 +61,7 @@ There are many things that Emacs got very right (and I would love to include):
 Other (maybe) intriguing ideas:
 * Arbitrarily nestable tab or window groups
 * 1-to-1 command to GUI event correspondence.
+* Design Core like a mini-game engine, but limit execution to 1 frame/16 ms. 
 
 <!-- TODO: the necessity of good parallelism, and tradeoffs between multiprocessing, multithreading, and user vs kernel threads for organizing program control, and ensuring a consistently smooth, no-typist-left-behind experience. -->
 
