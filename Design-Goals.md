@@ -24,14 +24,16 @@ The following are things that seem really cool:
 
 d-us-vb (@d-us-vb)
 ------
+Emacs is like a religion almost. At first, you're resentful of everything being so different. Why is paste called yank? Why is cut called kill? Why is Ctrl-F forward char and not find? Why is Ctrl-s find and not save? Why is Ctrl-x everything and not cut? And the list goes on. But then whether it's stockholm syndrome or being baptized in the Church of Emacs, you come to appreciate these differences, and have some empathy for why they exist. However, much like Martin Luther against the Pope, I'm having some doubts about the Doctrines of [Saint Ignucius](https://stallman.org/saint.html). At some point I might try compiling my own 95 theses in Disputation on the Power and Efficacy of Emacs. But for now...
 
-My interest in this project is mostly about fixing the frustrating features of Emacs:
+I'm just aiming to fix ~~some~~ ~~most~~ all of the annoying features of Emacs.
 * Very steep learning curve
 * Unpredictable "easy customization interface"
 * Difficult to configure
 * Elisp (Decent programming language, but difficult for beginners and not very resource efficient)
 * Better font support (but admittedly, Emacs handles this better than a lot of editors)
 * Single-threaded: One misbehaving extension can cause Emacs to crash. 
+* ~~Requires an awakening.~~
 
 Some ideas for how to fix these problems:
 * More intuitive defaults for whoever wants to learn it (options for MS-DOS vs. Emacs vs. Vim style standard shortcuts)
