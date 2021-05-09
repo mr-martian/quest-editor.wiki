@@ -1,6 +1,6 @@
 An editor is only as powerful as its extensibility.
 
-There are some plugins that we consider important enough to implement ourselves, and .... we will! These are all 1st party plugins. They are listed in this document. We hope that Quest's users will write (and share) their extensions. These are 3rd party plugins. Creating plugins requires some method of interfacing with the internals of the editor to control its functionality. Below is a list of loosely formed ideas about functionality that needs to be available.
+Quest is to be built on a relatively simple base process we'll call Core. Quest Core implements a simple text editor with two modes, rich and formatted (gui) (subject to change depending on gui library), a configuration and settings menu (gui), a plugin API that exposes editor data and settings in a safe, well behaved manner; and a keyboard shortcut translation table. Everything else is a plugin, which are classified to either an extension or a service/overlay. An extension extends the capabilities of the editor for the type of data in an open file, whereas a service or overlay is something that performs some data-type agnostic operation, like jot down a todo note or execute a region of selected text as a shell command.
 
 # 1st Party Plugins
 * Emacs Helm clone
@@ -10,12 +10,15 @@ There are some plugins that we consider important enough to implement ourselves,
 * Which-key clone
 * Hierarchical project explorer (like treemacs)
 * Org clone
+* Zettelkasten/Personal Wiki system or Zim integration
 * Git porcelain
-* Tab manager
+* Tab/frame manager
 * Build system integration
 * Terminal integration
 * "Run sed expression/shell script on buffer or selected region"
+* Run word under cursor as command (similar to eval last s-exp)
 * Effective large file editing
+  * Different treatment of regular, large and massive files (normal size, larger than a user determined threshold, and too large to fit in the machine's memory).
   * Editing operations previewed on screen before committing
   * Possibility to queue up multiple actions
 * Elastic tabstops
@@ -42,7 +45,7 @@ There are some plugins that we consider important enough to implement ourselves,
   * Key-value based and backed by text files (TOML?)
   * Can be used for inter-plugin communication with configuration-changed event hooks
   * For consistency in speed of accessing settings, perhaps a tree-based map instead of a hash map?
-    * Using a B Tree or one of its variants would even allow us to cache some settings on disk and still have somewhat consistent performacne.
+    * Using a B Tree or one of its variants would even allow us to cache some settings on disk and still have somewhat consistent performance.
 * Network support 
   * accessing files on a server
   * syncing across devices
@@ -61,6 +64,7 @@ There are some plugins that we consider important enough to implement ourselves,
 * Built in generic tokenizer
   * plugin provides a specification of token types, and the tokenizer does the rest and returns a list of tokens.
   * not limited only to buffers, but anything Quest exposes to the user.
+* Creating GUI interfaces for specialized tasks that might be nicer with a gui rather than either a command line or entering text into the text area.
 
 ## Finer details worth experimenting with
 * Perhaps make use of event oriented/driven design.
