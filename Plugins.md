@@ -3,6 +3,7 @@ An editor is only as powerful as its extensibility.
 Quest is to be built on a relatively simple base process we'll call Core. Quest Core implements a simple text editor with two modes, rich and formatted (gui) (subject to change depending on gui library), a configuration and settings menu (gui), a plugin API that exposes editor data and settings in a safe, well behaved manner; and a keyboard shortcut translation table. Everything else is a plugin, which are classified to either an extension or a service/overlay. An extension extends the capabilities of the editor for the type of data in an open file, whereas a service or overlay is something that performs some data-type agnostic operation, like jot down a todo note or execute a region of selected text as a shell command.
 
 # 1st Party Plugins
+* Plugin Development IDE
 * Emacs Helm clone
 * Auto-complete
   * I would like this to either be able to plug in to an LSP or just use context clues to deduce variable names within the file.
