@@ -26,7 +26,8 @@ d-us-vb (@d-us-vb)
 ------
 Emacs is like a religion almost. At first, you're resentful of everything being so different. Why is paste called yank? Why is cut called kill? Why is Ctrl-F forward char and not find? Why is Ctrl-s find and not save? Why is Ctrl-x everything and not cut? And the list goes on. But then whether it's stockholm syndrome or being baptized in the Church of Emacs, you come to appreciate these differences, and have some empathy for why they exist. However, much like Martin Luther against the Pope, I'm having some doubts about the Doctrines of [Saint Ignucius](https://stallman.org/saint.html). At some point I might try compiling my own 95 theses in Disputation on the Power and Efficacy of Emacs. But for now...
 
-I'm just aiming to fix ~~some~~ ~~most~~ all of the annoying features of Emacs.
+I'm just aiming to fix ~~some~~ ~~most~~ all of the annoying features of Emacs.*
+
 * Very steep learning curve
 * Unpredictable "easy customization interface"
 * Difficult to configure
@@ -44,7 +45,7 @@ Some ideas for how to fix these problems:
 * Provide a better customization interface that behaves more intuitively
   * Font face priority more explicit, better warnings for conflicting styles
 * Use an extension language with more procedural syntax.
-* Easy access to the syntax highlighting markup AST (so you can see what the parser is actually doing, so you can set faces for Markdown and Org properly)
+* Easy access to the syntax highlighting markup AST (so you can see what the parser is actually doing, so you can set variable width faces for Markdown and Org properly)
 * Support for multithreading and multiprocessing.
 * Built-in use-package support 
   * use-package is an Emacs extension to the default package management system that checks for installed packages, installs them automatically if they're missing, and prevents them from being loaded before you use them, which can speed up start time by quite a bit. but getting it set up is confusing for something that should _just work_. When you migrate to a new Android or iOS phone, it asks you if you want to reinstall all of the apps associated with your account. Instead, just have installed plugins be in your key-value config app, and it can automatically configure your instance to be exactly the way you want it regardless of underlying operating system.
@@ -65,7 +66,7 @@ Other (maybe) intriguing ideas:
 * 1-to-1 command to GUI event correspondence.
 * Design Core like a mini-game engine, but limit execution to 1 frame/16 ms. 
 
-<!-- TODO: the necessity of good parallelism, and tradeoffs between multiprocessing, multithreading, and user vs kernel threads for organizing program control, and ensuring a consistently smooth, no-typist-left-behind experience. -->
+My ultimate goal, however, is to use this editor as the framework for several other programs I would otherwise write as terminal tools with ncurses (A world-building/novel outlining tool, conlanging toolkit). But a lot of these are things that would be great to interact with each other. So rather than write some obtuse ipc protocol, why not just work on an extensible text editor with a plugin interface that lets me do just that? 
 
 Bee (@killerbee13, aka Fish)
 ------
