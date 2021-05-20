@@ -18,7 +18,7 @@ Quest is to be built on a relatively simple base process we'll call Core. Quest 
 * Terminal integration
 * "Run sed expression/shell script on buffer or selected region"
 * Run word under cursor as command (similar to eval last s-exp)
-* Effective large file editing
+* Effective large file editing (might end up being included in Core)
   * Different treatment of regular, large and massive files (normal size, larger than a user determined threshold, and too large to fit in the machine's memory).
   * Editing operations previewed on screen before committing
   * Possibility to queue up multiple actions
