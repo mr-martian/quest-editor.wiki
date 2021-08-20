@@ -37,4 +37,4 @@ Note that if TOML is selected, every file has a map object at its top level; thu
 
 ### Caching
 
-If loading multiple discrete text files proves to be too slow, we may use a binary cache. This cache will contain timestamps for all of its keys which will allow the loader to very quickly and efficiently determine if any configuration file has been updated without needing to read it. d_us_vb and Bee expect that on SSDs, or even on fast hard drives, the loading and parsing time is unlikely to exceed a few dozen milliseconds, so this feature may never be necessary.
+If loading multiple discrete text files proves to be too slow, we may use a binary cache. This cache will contain timestamps for all of its keys which will allow the loader to very quickly and efficiently determine if any configuration file has been updated without needing to read it. Dusty and Bee expect that on SSDs, or even on fast hard drives, the loading and parsing time is unlikely to exceed a few dozen milliseconds, so this feature may never be necessary.
