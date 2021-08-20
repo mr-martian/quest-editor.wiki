@@ -6,9 +6,10 @@ Core -- similar in principle to the kernel of an operating system, Core implemen
 
 Overlay -- An overlay is a type of plugin that changes the behavior or editing experience throughout the entire editor. Some overlays behave as a service that can be invoked, like org's org-capture, or potentially a screen reader.
 
-Extension -- an editor extension is a component that gets compiled and statically linked to the editor. We don't expect most users to bother with non-official extension, as they should only be used when performance or logical coupling of different editor components makes sense to use more primitive mechanisms than what Core provides to plugins.
+Extension -- an extension is a component written in the extension language that extends the capabilities of the editor. It uses Core's built-in messaging system to communicate with other extensions and plugins.
 
-Plugin -- a plugin is a program (potentially much larger than Core itself) that attaches itself to Core and provides functionality to make the editor more powerful.
+Plugin -- a plugin is a separate binary that uses sockets to communicate with core and other editor components, hence an LSP server or 
+nimsuggest would be considered plugins.
 
 
 
