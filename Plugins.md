@@ -70,6 +70,6 @@ Quest is to be built on a relatively simple base process we'll call Core. Quest 
 ## Finer details worth experimenting with
 * Perhaps make use of event oriented/driven design.
 * Contract based event dispatch table
-  * plugins have a contract with the core process where they promise to react when some events occur. Core adds those handlers to its default EDT, and adds any new events the plugin supports (that it or plugins that extend it emit) to the table. When an event occurs, core keeps a reference to the state of each affected open file before the plugin acts on them. core waits for a confirmation that the event was handled correctly, and if it wasn't it restores each buffer to its last stable state.
-  * Other plugins can use a plugin as a dependency, because it provides other events to the EDT, and likewise, similar contracts are made with core.
-* plugins can either live in separate kernel threads or separate processes depending on performance needs, or depending on what makes practical sense without sacrificing stability.
+  * Extensions have a contract with the core process where they promise to react when some events occur. Core adds those handlers to its default EDT, and adds any new events the extension supports (that it or derived extensions emit) to the table. When an event occurs, core keeps a reference to the state of each affected open file before the plugin acts on them. core waits for a confirmation that the event was handled correctly, and if it wasn't it restores each buffer to its last stable state.
+  * Other extensions can use an extension as a dependency, because it provides other events to the EDT, and likewise, similar contracts are made with core.
+* Extensions can either live in separate kernel threads or separate processes depending on performance needs, or depending on what makes practical sense without sacrificing stability.
