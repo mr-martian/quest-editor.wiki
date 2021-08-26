@@ -12,7 +12,7 @@ Input mode -- a mapping of keyboard inputs to editor functions, able to be switc
 * Vim's normal and visual modes: modes where bare keys can execute complex functions.
 * Chord modes: after pressing a chord, for example `C-x` in Emacs emulation mode, a secondary mapping is loaded for all keybindings which use C-x as a prefix.
 
-Overlay -- An overlay is a type of extension or plugin that changes the behavior or editing experience throughout the entire editor. Some overlays behave as a service that can be invoked, like org's org-capture, or potentially a screen reader.
+Overlay -- An overlay is a type of extension or plugin that can change the behavior or editing experience throughout the entire editor. Some overlays behave as a service that can be invoked, like org's org-capture, or potentially a screen reader.
 
 Plugin -- a plugin is a separate binary that uses sockets to communicate with core and other editor components, hence an LSP server or nimsuggest would be considered plugins.
 
