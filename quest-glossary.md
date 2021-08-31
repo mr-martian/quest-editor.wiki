@@ -16,6 +16,15 @@ Overlay -- An overlay is a type of extension or plugin that can change the behav
 
 Plugin -- a plugin is a separate binary that uses sockets to communicate with core and other editor components, hence an LSP server or nimsuggest would be considered plugins.
 
+cache -- saving the results of work on sources that don't change, such as precompiled headers, generating configuration, and so on. 
+
+the word 'cache' is also used with prefixes in certain contexts:
+
+* i-cache: CPU Instruction Cache
+* d-cache: CPU Data Cache
+
+In some high performance modules, C++ code can become unidiomatic or even obfuscated for the sake of cache optimization. In such cases, documentation will use i-cache and d-cache to refer to physical cache on a CPU in explaining the rationale for inelegant patterns.
+
 
 
 
