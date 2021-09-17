@@ -32,8 +32,8 @@ I'm just aiming to fix ~~some~~ ~~most~~ all of the annoying features of Emacs.*
 * Unpredictable "easy customization interface"
 * Difficult to configure
 * Elisp (Decent programming language, but difficult for beginners and not very resource efficient)
-* Better font support (but admittedly, Emacs handles this better than a lot of editors)
-* Single-threaded: One misbehaving extension can cause Emacs to crash. 
+* Better (proportional) font support (but admittedly, Emacs handles this better than a lot of editors)
+* Single-threaded: One misbehaving extension can cause Emacs to crash.
 * ~~Requires an awakening.~~
 
 Some ideas for how to fix these problems:
