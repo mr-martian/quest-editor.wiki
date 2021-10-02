@@ -56,14 +56,14 @@ providing several mechanisms for implementing it.
 | %        | 2     | infix    | remainder               |
 | mod      | 2     | infix    | modulus                 |
 
-* Typically not used on primitive types, but sometimes useful in overloading.
+* Typically will not be used on primitive types, but may be useful in overloading. Also, this word in this context is used to mirror "negation".
 
 
 ## logical operators
 
 | operator | arity | position | meaning              |
 |----------|-------|----------|----------------------|
-| and      | 2     | infix    | lo                   |
+| and      | 2     | infix    | logiacl and          |
 | or       | 2     | infix    | logical or           |
 | xor      | 2     | infix    | logical exclusive or |
 | not      | 1     | prefix   | logical complement   |
@@ -88,14 +88,14 @@ providing several mechanisms for implementing it.
 | <=       | 2     | infix    | less than or equal to    |
 | >=       | 2     | infix    | greater than or equal to |
 
-* Only defined as an overloaded operator.
+* Usually only defined as an overloaded operator.
 
 
 ## Assignment Operators
 
 | operator | arity | position | meaning        |
 |----------|-------|----------|----------------|
-| \:=      | 2     | infix    | assignment     |
+| :=      | 2     | infix    | assignment     |
 | =        | 2     | infix    | initialization |
 
 ## Special Operators
@@ -103,7 +103,7 @@ providing several mechanisms for implementing it.
 | Operator | arity | position | meaning                        |
 |----------|-------|----------|--------------------------------|
 | (:       | 1     | prefix   | begin concatenative expression |
-| \:)      | 1     | postfix  | end concatenative expression   |
+| :)       | 1     | postfix  | end concatenative expression   |
 
 # Verbs
 
