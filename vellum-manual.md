@@ -20,9 +20,6 @@ experience.
 
 # Metaprogramming
 
-Metaprogramming is extremely powerful, and Vellum takes it quite seriously,
-providing several mechanisms for implementing it.
-
 ## Static Reflection
 
 ## Templates
@@ -95,7 +92,7 @@ providing several mechanisms for implementing it.
 
 | operator | arity | position | meaning        |
 |----------|-------|----------|----------------|
-| :=      | 2     | infix    | assignment     |
+| :=       | 2     | infix    | assignment     |
 | =        | 2     | infix    | initialization |
 
 ## Special Operators
@@ -112,26 +109,26 @@ producing side-effects:
 
   * Functions, which may not have side effects.
   * Procedures, which may have side effects.
-  * Overloaded data structures
+  * Overloaded data structures (not finalized)
   
-Vellum uses two paradigms for handling callable functions and procedures:
+Vellum has two syntaxes for handling callable functions and procedures:
 
 * Structured Syntax
 * Concatenative Syntax
 
-## Regular Syntax
+## Structured Syntax
 
 ### Signatures
 A function signature represents its type and it is necessary when assigning a
 function pointer or passing one into another function.
 ``` 
-fn(argument1: InType) -> OutType 
+fn(arg1: InType) -> OutType 
 ```
 ```
-proc(argument1: InType) -> OutType 
+proc(arg1: InType) -> OutType 
 ```
+## Concatenative Syntax
+### Signatures
+TBD
 
 # Modules
-
-
-
