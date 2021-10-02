@@ -55,7 +55,6 @@ experience.
 
 * Typically will not be used on primitive types, but may be useful in overloading. Also, this word in this context is used to mirror "negation".
 
-
 ## logical operators
 
 | operator | arity | position | meaning              |
@@ -75,6 +74,7 @@ experience.
 | ~        | 1     | prefix   | bitwise complement   |
 
 ## Relational Operators
+
 | operator | arity | position | meaning                  |
 |----------|-------|----------|--------------------------|
 | ==       | 2     | infix    | equal to                 |
@@ -86,7 +86,6 @@ experience.
 | >=       | 2     | infix    | greater than or equal to |
 
 * Usually only defined as an overloaded operator.
-
 
 ## Assignment Operators
 
@@ -104,8 +103,8 @@ experience.
 
 # Verbs
 
-Vellum supports a number of name-bound objects capable of producing a value or
-producing side-effects:
+Vellum supports several mechanisms by which an object can participate in the
+environment.
 
   * Functions, which may not have side effects.
   * Procedures, which may have side effects.
@@ -119,16 +118,23 @@ Vellum has two syntaxes for handling callable functions and procedures:
 ## Structured Syntax
 
 ### Signatures
+
 A function signature represents its type and it is necessary when assigning a
 function pointer or passing one into another function.
+
 ``` 
 fn(arg1: InType) -> OutType 
 ```
+
 ```
 proc(arg1: InType) -> OutType 
 ```
+
 ## Concatenative Syntax
+
 ### Signatures
+
 TBD
 
 # Modules
+
