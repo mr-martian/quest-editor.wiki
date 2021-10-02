@@ -119,15 +119,14 @@ Vellum has two syntaxes for handling callable functions and procedures:
 
 ### Signatures
 
-A function signature represents its type and it is necessary when assigning a
-function pointer or passing one into another function.
+A function signature represents its type.
 
 ``` 
-fn(arg1: InType) -> OutType 
+fn(InType) -> OutType 
 ```
 
 ```
-proc(arg1: InType) -> OutType 
+proc(InType) -> OutType 
 ```
 
 ## Concatenative Syntax
