@@ -46,7 +46,7 @@ providing several mechanisms for implementing it.
 | +        | 2     | infix    | addition                |
 | +?       | 2     | infix    | conditional addition    |
 | +%       | 2     | infix    | wrapping addition       |
-| +        | 1     | prefix   | positation*             |
+| +        | 1     | prefix   | position*               |
 | -        | 2     | infix    | subtraction             |
 | -%       | 2     | infox    | wrapping subtraction    |
 | -?       | 2     | infix    | conditional subtraction |
