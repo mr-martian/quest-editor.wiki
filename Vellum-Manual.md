@@ -352,7 +352,7 @@ Contrasting with C's prefix `*`, the Vellum dereference operator `^` is postfix,
 
 The sequence `(: ... :)` is an abbreviation of, and exactly identical in meaning to, the sequence `substrate { ... }`.
 
-# Verbs
+# Functions and Procedures
 
 Vellum supports several mechanisms by which an object can participate in the
 environment.
@@ -366,9 +366,72 @@ Vellum has two syntaxes for handling callable functions and procedures:
 * Structured Syntax
 * Concatenative Syntax
 
+## A Primer for Concatenative Programming
+
+The concatenative substrate of Vellum is what makes it somewhat unique, as concatenative programming is largely overlooked, but nonetheless quite powerful. It is a useful statement to say it is the dual of Lisp, in that rather than everything being a list that may be reduced, in concatenative expressions, everything is a function composed of other functions. 
+
+Others have noted that concatenative programming is like an amplifier: bad or naive programmers produce unreadable write-once code, whereas good programmers can write brilliant, crystal clear programs. For this reason, this section is entitled _Here be Dragons_. Concatenative syntax is seductive and easy to misuse and as such, we include a synaptic guide to avoid misunderstandings and avoidable mistakes.
+
+## Tenets of Concatenative Programming
+
+### Words and Vocabularies
+
+Concatenative programming languages borrow much terminology from Forth, the first concatenative language, most notably, the terms _word_ and _vocabulary_. A word is analogous to a function, and a vocabulary is analogous to a namespace. Forth didn't have explicit namespaces, using only the global namespace, but modern languages like Factor and Kitten do. The distinction between words and functions is at least somewhat useful because as will be explained later, functions in applicative languages are not equivalent to words in concatenative languages. We will hence borrow this terminology. Keep in mind that for all intents and purposes, a function is a word, but a word is not necessarily a function.
+
+### Point Free Style
+
+Point Free programming is a style in which named variables are not used. Instead, data is passed from one function to another function, note necessarily given an identifier, like a variable. This is similar to the Unix pipeline, in which a program often provides text data to stdout, and the `|` operator can pipe it in to the next program without the original data needing to be explicitly named, such as in the example of `find . | grep "snakes and dogs"`.
+
+Named variables are useful whenever a single invariant value appears multiple times in an expression, such as in mathematical formulas. It obfuscates the intent to use stack shuffling (described below) to avoid binding a name to a value to compute such things, and defining words for each value pollutes the environment. and so there are mechanisms to create scoped variable names. In general, however, concatenative expressions should not be used in such situations directly, as the infix notation of the main language is more than adequate for expressing those operations.
+
+### Stack Shuffling
+
+Functions in most procedural languages make use of a stack to store temporary local variables. In concatenative programming, this is more true than ever (although the _vocobulary_ is another story, analogous to the heap). Concatenative programming requires _stack shuffling_ for the lowest level of abstraction. The operations in plain english are
+
+* duplicate (the top item)
+* swap (the top two items)
+* rotate (the top three items i.e. item 3->1, 1->2, 2->3)
+* drop (the top item)
+* over (duplicate the second item, put it on top)
+
+These words are the interface between the low level, literal machine operations, and the high level, (hopefully) crystal clear abstractions. It is common for mid-level words to use these to get data from the environment, but it is usually discouraged as they more often than not impair the readability and reasonability of the code.
+
+### Everything is a function
+
+Some languages, like Forth, take this to an absurd extreme, allowing this as valid:
+
+`: 5 4 ;`
+
+Which redefines `5` as a word that puts `4` onto the stack. This is not a valuable feature in any language outside of experimental or esoteric programming or code obfuscators (whose value is questionable to begin with), and hence most modern concatenative languages do not allow this. Nonetheless, it highlights the notion that all expressions in a concatenative language, even literals, behave exactly like regular functions that consume no data and return themselves.
+
+### The Concatenative Monoid
+
+A monoid in functional programming is a group with an identity value and a set that is closed under all operations. There must also be at least one operation that is commutative and associative, and every operation like this must have a corresponding inverse operation.
+
+Concatenative programming takes the concept of a monoid to another extreme because all functions accept the working environment as an argument and return the new working environment as a result. This is referred to as _Stack Polymorphism_ in stack based languages. Vellum's model includes a stack in much the same way that procedural languages use stack allocation, but it also takes advantage of registers where possible.
+
+### Quotations
+
+Quotations are one of several methods for metaprogramming in Vellum (others including reflection, AST transformation, and templates). They can be thought of as anonymous words and create a higher level of indirection. Higher order functions (functions that accept functions as arguments) in applicative languages are analogous to words that accept quotations. Quotations, however, provide more power than lambdas or anonymous functions because they also allow for the creation of concatenative macros, i.e. transforming one or more simple functions into a more complex function at compile time.
+
+### Concatenative Best Practices
+
+* Definitions should be no longer than 10 words in the vast majority of cases, and have very descriptive names.
+* Definitions should always have a clear environment effect. Many concatenative languages are stack based and hence refer to this as the _stack effect_. Vellum uses a different model for better conceptual compatibility with the main applicative language and hence refers to this as the environment effect
+* Quotations should not contain large sub-expressions, but preferably one or two clearly named words or literals.
+* Avoid stack shuffling in mid-level abstraction words. One of the powers of Vellum is that you can blend applicative code with concatenative code. Feel free to create functions to let the compiler handle stack shuffling for you so you can focus (and let those reading your code focus) on the intent.
+
+While this may be obvious, concatenative programming is not a silver bullet. It _can_ make expressing some solutions easier or more clearly, but this usually requires a great deal of care to do well. The benefit is programs that are easier to read, but there is always the risk of writing incomprehensible code.
+
+### Further Reading
+
+Will add more resources later.
+
 ## Structured Syntax
 
 ## Concatenative Syntax
+
+
 
 ### Signatures
 
