@@ -368,9 +368,9 @@ Vellum has two syntaxes for handling callable functions and procedures:
 
 ## A Primer for Concatenative Programming
 
-The concatenative substrate of Vellum is what makes it somewhat unique, as concatenative programming is largely overlooked, but nonetheless quite powerful. It is a useful statement to say it is the dual of Lisp, in that rather than everything being a list that may be reduced, in concatenative expressions, everything is a function composed of other functions. 
+The concatenative substrate of Vellum is what makes it somewhat unique, as concatenative programming is largely overlooked by most programmers, but nonetheless quite powerful. It is a useful statement to say it is the dual of Lisp, in that rather than everything being a list that may be reduced, in concatenative expressions, everything is a function composed of other functions. 
 
-Others have noted that concatenative programming is like an amplifier: bad or naive programmers produce unreadable write-once code, whereas good programmers can write brilliant, crystal clear programs. For this reason, this section is entitled _Here be Dragons_. Concatenative syntax is seductive and easy to misuse and as such, we include a synaptic guide to avoid misunderstandings and avoidable mistakes.
+Others have noted that concatenative programming is like an amplifier: bad or naive programmers produce unreadable write-once code, whereas good programmers can write brilliant, crystal clear programs. Be warned that concatenative syntax is seductive and easy to misuse and as such, we include a synaptic guide to avoid misunderstandings and avoidable mistakes.
 
 ## Tenets of Concatenative Programming
 
