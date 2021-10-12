@@ -344,7 +344,7 @@ Contrasting with C's prefix `*`, the Vellum dereference operator `^` is postfix,
 | `(:`     | 1     | prefix   | begin substrate expression |
 | `:)`     | 1     | postfix  | end substrate expression   |
 | `::`     | 2     | infix    | scope resolution           |
-| `|>`     | 2     | infix    | pipeline rewrite           |
+| `\|>`     | 2     | infix    | pipeline rewrite           |
 | `#`      | 1     | prefix   | reflection                 |
 | `@`      | 1     | prefix   | injection                  |
 | `consume` | 1    | prefix   | destructive move           |
