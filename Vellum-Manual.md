@@ -555,7 +555,7 @@ Contrasting with C's prefix `*`, the Vellum dereference operator `^` is postfix,
 | `#`      | 1     | prefix   | reflection                 |
 | `@`      | 1     | prefix   | injection                  |
 | `consume` | 1    | prefix   | destructive move           |
-| `drop`   | 1     | prefix   | end lifetime               |
+| `drop`   | 1     | prefix   | discard value              |
 | `?:`     | 2     | infix    | orelse                     |
 | `??`     | 2     | infix    | recovery                   |
 
