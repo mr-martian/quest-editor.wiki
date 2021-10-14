@@ -1,7 +1,7 @@
 # Introduction
 
 Vellum is best described as being a procedural language that feels very much
-like a functional language. Like most modern languages, it is multi-paradigm, with
+like a functional language, while technically being neither. Like most modern languages, it is multi-paradigm, with
 an intentional neglect of object-orientation. It blends elements from the
 
 * procedural
@@ -9,14 +9,50 @@ an intentional neglect of object-orientation. It blends elements from the
 * concatenative
 * generic
 
-programming paradigms to make (what we hope) a rich and productive programming
+programming paradigms to make (what we hope is) a rich and productive programming
 experience.
 
-# Overview
+# Intro
 
 ## Structured syntax
 
+The main way Vellum is intended to be used is via the structured syntax. It provides a rich and familiar programming experience, which should be easy to approach for most programmers. The structured syntax can represent anything that can be expressed in an applicative style, so it is possible to use Vellum entirely using the structured syntax, treating it as if it were just an ordinary procedural language with functional aspects, though with more familiarity with the language, it is expected that Substrate will be used when its properties are useful.
+
 ## Substrate syntax
+
+The computational model underlying Vellum is very different from most languages you may be familiar with. Instead of the usual imperative paradigm, or the somewhat less common functional one, Vellum is concatenative. Additionally, it provides direct access to that low-level model via the sub-language named Substrate, so named because it is the foundation the rest of the language is built on. A primer on concatenative programming from a general background is included later in this manual; this section exists to describe Vellum's implementation of the concept.
+
+Substrate expressions are, syntactically, extremely simple. There is only one primary syntactic primitive, the *term*. Terms include literals, variables, function names, certain keywords, variable bindings and unbindings, and quotations, which are similar to lambdas; though this is not an exhaustive list. A substrate expression is simply a list of terms. Almost all of the syntactic complexity of structured Vellum is completely absent in Substrate.
+
+However, and perhaps uniquely among concatenative languages, Vellum has function overloading, and particularly, variadic functions; this requires a more sophisticated way to name things than just identifiers, so Vellum introduces *discriminators*, which are parts of terms rather than being terms in themselves. There are three kinds of discriminator, two of which, the scope resolution discriminator (ex: `scope::id`) and the signature discriminator (ex: `(fn(T, U) -> R) id`), are useful in structured Vellum as well, while the overload disambiguation discriminator (`ex: id!3`) is almost entirely useless outside of Substrate because its meaning is redundant with the information encoded by the syntax.
+
+Unlike most concatenative languages, Substrate is statically-typed and statically-bound, which each impose certain restrictions compared to languages such as Forth. Instead of being described by a stack, the Substrate execution environment is instead described by a "notional tuple" and the set of names in scope. Every term has an *environment effect*, which is a description of its affects on the notional tuple, and a *lexical effect*, which is its affect on the set of names in scope. Because Vellum uses lexical scoping and static binding, lexical effects are generally uncommon and obvious, being essentially limited to variable bindings and function/procedure definitions, and so need little discussion.
+
+In languages such as Forth, it is possible to redefine any term at all at any time, including literals, so that for instance, the term `4` actually pushes the value `5` to the stack. Vellum has static binding of names, and only allows valid identifiers to be defined (no keywords or literals), which makes such redefinition impossible. This is considered to be no loss at all, but rather an improvement, because there is no valid use-case for such tricks.
+
+Static typing is inconsistent with dynamic environment effects, which means that every term must consume and output a fixed number of values, which must have statically-resolvable types. Usually, the compiler is able to keep track of these effects without any annotation, however, sometimes it is necessary to use signature discriminators to explicitly declare stack effects. If such an annotation disagrees with what the compiler can determine, the program is ill-formed.
+
+The overload disambiguation discriminator is used to define the number of inputs an overloaded function name should consume. When not explicitly disambiguated, function overload resolution in Substrate works in a different, and sometimes unwanted, way, where (with the exception of certain operators), given a notional tuple such as `... w x y z` and a term such as `n::f` identifying an overloaded function, will attempt to bind `n::f(z)`, `n::f(y, z)`, `n::f(x, y, z)`, `n::f(w, x, y, z)`, ..., in turn, binding the first function which successfully type-checks. If `n::f(z)` is valid, but `n::f(x, y, z)` was intended, the programmer would have to write `n::f!3` instead, forcing the compiler to pass exactly 3 arguments, no more and no less, and if the call cannot be bound, the program is ill-formed. Additionally, if an overloaded function takes many arguments but has forms taking fewer, even if the type checking is fully unambiguous, having to consider so many bindings could be slow for the compiler, so it is a good idea to specify for any overloaded function.
+
+The operators which are an exception to the usual rules for order of binding are those with both binary and unary forms, such as `+` and `&`. Pending a case-by-case review, such operators are tried with two operands, and terms such as `+!1` must be used to invoke the unary forms.
+
+Additionally, instead of using `()` to invoke callables, the `call` term is used. TODO: define how `call` works (the semantics assumed in loc_stats.vll may not be sound.)
+
+### Substrate flow control
+
+In Substrate, several flow control keywords work in different ways to how they work in structured Vellum.
+
+`if` takes as inputs `(... true-function false-function condition)`, plus whatever the environment effects of the branches are (they must be compatible). There is no `else` for `if`, it always takes exactly those inputs. `unless` has the same caveats as `if` does. `(? :)` (space required) takes `(... condition true-function false-function)` instead. `?:` and `??` both take `(... input else-function)`, where the first argument is a simple value and the latter is invokable, but otherwise work exactly the same as normal.
+
+TODO: `match`
+
+Though they are not strictly control flow operators, the logical AND and OR operators do short-circuit in structured Vellum. TODO.
+
+TODO: Do loops even exist in Substrate?
+
+For result expressions, the order is changed from `'result' [label] [expression]` to `expression 'result'[label]` (there can be no space between `result` and the `:` of the label), and the same for the other related keywords. The equivalent of structured nullary `result` is `None result`. However, in general, result-expressions are not very natural within Substrate expressions.
+
+## Definitions
 
 # Types
 
@@ -133,6 +169,11 @@ The `__intN` and `__uintN` type families are used as the lowest-level implementa
 
 ## Enums
 
+```bison
+enum-definition ::= 'enum' enum-name '{' enumerator {',' enumerator} [','] '}'
+enumerator      ::= identifier ['=' expression]
+```
+
 An `enum` is a type with enumerated, named values. They are similar to scoped `enum`s in C++, but by default the conversion to integer type is one-way only. Several attributes are provided to extend the basic functionality. 
 
 The builtin `Bool` type is in fact just an `enum` type with two values. The only special properties it has are that its enumerators, `true` and `false`, are also keywords, and certain unique builtin operators are defined for it.
@@ -173,6 +214,24 @@ Arrays are built into Vellum's type system. Both fixed-size and dynamic array ty
 
 ## Structures
 
+```bison
+struct-declaration ::= 'struct' struct-name [argument-list] (';' | struct-body)
+struct-body   ::= '{' {struct-member} '}'
+struct-member ::= data-member-definition
+                | [access-key] fn-declaration
+                | [access-key] default-fn-definition
+				| 'defer' trait-id 'to' identifier new-line
+				| 'implements' trait-id new-line
+				| alias-definition
+data-member-definition ::= 'let' var-name ':' type-id access-specifier
+access-specifier ::= '{' (access-key [',' access-key2] ['mut']) '}'
+access-key       ::= 'public' | access-key2
+access-key2      ::= 'module' | 'private'
+
+default-fn-definition ::= [access-key] 'fn' default-fn-id '=' 'default' ';'
+default-fn-id         ::= 'new' [argument-list] [type-constraint]
+```
+
 The most powerful way to define a new type in Vellum is the `struct`. 
 
 ### `This`
@@ -183,7 +242,45 @@ Within the body of a `struct`, the type `This` refers to that struct. This allow
 
 ## Variables
 
+```bison
+var-declaration ::= 'let' ['const'] var-definition var-initializer ';'
+                  | 'let' 'mut' var-definition [var-initializer] ';'
+var-definition  ::= var-name [':' type-constraint]
+var-initializer ::= '=' expression
+                  | braced-initializer
+```
+
+Variables are introduced by the `let` keyword. By default, variables are constant, meaning they cannot be modified after declaration. Constant variables must be initialized, while uninitialized mutable variables must have their type fully specified. The `mut` keyword can be used to declare a mutable variable, which can be modified or reassigned after declaration. The `const` keyword is used to declare a variable whose value is computed at compile-time and is usable in further compile-time computation; this differs from the meaning of the `const` reference qualifier.
+
+Variables may also be introduced by function parameters, in such instances, the syntax is similar but the `let` keyword is dropped, and initializers correspond to default arguments, and are not required for constant parameters, not are type constraints required for mutable parameters without default arguments, because the initialization of function arguments is performed by the caller. In all other respects, function parameters behave as if they were variables declared in a hypothetical scope enclosing only their declarations in order followed by, and returning the result of, the body of the function.
+
+Variables are bound to scopes and have lifetimes. The scope of a variable is the context in which its name is visible, which generally extends from immediately after its point of declaration until the end of the enclosing scope. The lifetime of a variable depends on where it is declared. At module or namespace scope, a variable's lifetime is that of the whole program. At `struct` scope, a variable's lifetime is bound to that of an instance of the enclosing `struct`. For more detail, see the section on structures.
+
+At local scope, a variable's lifetime is from when its declaration is evaluated until the scope is exited. Local variables are destroyed promptly on exit, in reverse order of declaration (as if pushed to a stack), which enables a form of automatic resource management known as RAII, or Resource Acquisition Is Initialization.
+
+Local variables, however, have the additional property that their lifetimes may be explicitly ended by the program at any point, using the `consume` operator, as long as it is unconditional, meaning there can never be an expression in which whether a variable is in scope depends on which possible path control flow took to reach it, or the program is ill-formed. This constraint is purely syntactic and does not take into account any reachability analysis the compiler may be able to perform. If a variable is `consume`d in one branch of an `if` statement, it must be `consume`d in the other as well, and the same goes for `match`. Only variables local to the body of a loop may be `consume`d within it.
+
+The `consume` operator triggers either a destructive move, if its value is used, or else simple destruction. Unlike ordinary move operations, a variable does not need to be mutable to be `consume`d, because the variable ceases to exist after destruction. Because variable scopes begin after their complete declaration, it is possible to write
+```
+let mut a : i32;
+a := 1;
+let a = consume a;
+```
+which has the effect of replacing the mutable variable `a` with a constant variable also named `a`, having the same value. At a higher level, it may be described as dropping the mutability of `a`, and 'finalizing' its value. 
+
 ## Functions and closures
+
+```bison
+fn-declaration ::= prototype fn-body
+                 | prototype ';'
+fn-body        ::= block | '=' expression ';' | '=' 'delete' [reason-expr] ';'
+prototype      ::= fn-prologue fn-name argument-list [return-spec]
+anon-prototype ::= fn-prologue         argument-list [return-spec]
+return-spec    ::= '->' type-constraint
+fn-prologue    ::= ['extern' [string-literal]] ('fun' | 'proc')
+argument-list   ::= '(' {arg-definition [default-arg]} ')'
+arg-definition  ::= arg-name [':' arg-type-constraint]
+```
 
 The basic unit of behavior in Vellum, as in all procedural languages, is the function/procedure. Vellum maintains a distinction in the type system between pure and impure functions. Pure functions are introduced by the `fn` keyword, while impure functions, or 'procedures' in Vellum parlance, are introduced with the `proc` keyword. Pure functions are free of side-effects and are referentially transparent, which means that they are very easy to reason about. Additionally, pure functions can be executed at compile-time, which enables very powerful and seamless metaprogramming. However, aside from the most trivial programs, at some point, some manner of stateful interaction with the environment must be performed for the program to do its job. Thus, procedures exist.
 
@@ -236,8 +333,128 @@ Various constructs besides functions can also be parametrized; the mechanism Vel
 
 ## Flow control
 
-All control flow in Vellum is done with expressions, rather than statements. This is unusual for a procedural, structured language, but it is the standard for concatenative languages.
+All control flow in Vellum is done with expressions, rather than statements. This is unusual for a procedural, structured language, but it is the standard for concatenative languages. Aside from having atypical and complex syntaxes, all control flow keywords are simply operators.
 
+### Conditionals
+
+```bison
+if-expression ::= ('if' | 'unless') expression block ['else' (block | if-expression)]
+                | expression '?' expression ':' expression
+```
+
+Binary-conditional expressions include `if`-expressions and expressions using the operators `? :`, `?:`, and `??`. The latter two are infix binary operators. `match`-expressions are also conditional expressions, but are described in a separate subsection for clarity.
+
+`if`-expressions and the `? :` operator work in essentially exactly the same way. The difference is that `if` requires its branches to be brace-enclosed blocks, but its `else` branch is optional, while `? :` takes three plain expressions but its else-equivalent is non-optional. `if` is intended to be used for conditional execution of multiple lines of code, where the result is usually unused, while `? :` is intended to be used within expressions and its result is expected to always be used. If the `else` block of an `if`-expression is not present, the behavior is as if an empty block were present. `unless` acts exactly as `if not`.
+
+The 'orelse' operator `?:`, also known colloquially as the 'elvis' operator, returns its left operand if it evaluates to true, or else its right operand. `a ?: b` is similar in effect to `a ? a : b`, except that `a` is evaluated only once. It is an error if the conversion of its left operand to `Bool` potentially-modifies that object. 
+
+The 'recovery' operator `??` acts as a type-level conditional operator. If the left operand's dynamic type is `None` or `Fail`, it evaluates and returns its right operand. Otherwise, it returns its left operand. It is similar to the "null-coalescing" operator found in many dynamic/GC languages, except that Vellum does not have universal nullability, rather it uses sum types to represent optionality. (TODO: figure out how to handle `None` results which can fail)
+
+### `match`
+
+```bison
+match-expression ::= 'match' [label] expression '{'
+                     match-rule { ',' match-rule} [',' [trivial-match]]
+				   '}'
+match-rule ::= match-specifier '->' (expression | block)
+match-specifier ::= argument-list | case-specifier
+(* can stack cases *)
+case-specifier ::= 'case' primary-expression [case-specifier]
+```
+
+`match` is like a generalization of `switch` in many other languages. It can be used to inspect objects in complex ways, including matching on dynamic type or on values of members. Semantically, each match specifier is checked in order and the first matching one is evaluated. `match` expressions may be labeled, which allows `result` expressions to be bound to them by name, even in the case of nesting.
+
+### Loops
+
+```bison
+(* All loops can be labeled, allowing for named multi-level break *)
+loop-expression ::=
+	(* See below for examples *)
+	'for' [label] for-loop-header block ['else' expression]
+	(* while and do-while loops:
+	  while keepgoing() { go() }
+	  do { go() } until stop();
+	*)
+	| loop-constraint [label] expression block ['else' expression]
+	| 'do' [label] block loop-constraint expression (';' | ['else' expression])
+	(* infinite loop:
+	  loop {
+	    go();
+	    break if stop()
+	    go();
+	  }
+	  'loop' loops have no else because they have no condition that can be false
+	*)
+	| 'loop' [label] block
+
+for-loop-header ::=
+	(* iteration:
+	  for i in range { print(i) }
+	*)
+	  var-definition 'in' expression
+	(* counting:
+	  //count 0 to 9
+	  for i = 0 -> 10        { print(i) }
+	  // count 10 to 1
+	  for i = 10 ; -1        { print(i) }
+	  // count -10 to 8 by 2s
+	  for i = -10 -> 10 ; +2 { print(i) }
+	*)
+	| loop-var-init ['->' expression]
+	  [';' ('+' | '-') integer-literal]
+	(* counting from 0:
+	  // count 0 to 9
+	  for i -> 10 { print(i) }
+	*)
+	| ['mut'] var-definition
+	  [';' ('+' | '-') integer-literal]
+	(* generalized for loop:
+	  for i = 10      while i > 1      ; i / 2    { print(i) }
+	  for i = begin() while i != end() ; i.next() { print(i) }
+	*)
+	| loop-var-init loop-constraint
+	  [';' expression]
+
+loop-constraint ::= 'while'
+                  (* equivalent to `while not` *)
+                  | 'until'
+loop-var-init   ::= ['mut'] var-definition '=' expression | '_'
+
+loop-exit-expression ::= 'continue' [label]
+                       | 'end' [label]
+                       | 'break' [label]
+label ::= ':' identifier
+        | ':' ('for' | 'while' | 'do' | 'loop')
+```
+
+There are four basic types of loop expressions: `loop`, `while`, `do`, and `for` loops. Any kind of loop can be labeled, which allows `continue`, `end`, and `result`-based expressions to be linked to specific loops despite nesting. The identifiers used for labels do not share a namespace with local variables, but may not be the same as any enclosing label or function/procedure name. Unlike in other cases, the last expression in a loop body is not used as the result of the loop, because it may be evaluated arbitrarily many times. Instead, the result of a loop expression can be provided via either the operand of a `result` expression, or it is provided by evaluating an `else` clause attached to the loop. If there is no `else` clause, it is as if one simply containing `None` were present.
+
+There is a special kind of `result` expression solely for loops, called `break`. `break`, by default, exits the nearest enclosing loop with result `None`. A label, operand, or both may be provided, in which case it acts exactly the same as `result`. The control flow expressions `continue` and `end` are unique to loops. `continue` jumps directly to the end of the loop body, evaluating local destructors but nothing else. It may be labeled, but takes no operand. `end` is similar to `break`, but it jumps to the `else` clause instead of to outside the loop. It can be labeled, but cannot take an operand. As normal, the result type of all of these operators is `Noreturn`.
+
+The simplest kind of loop is the `loop`-loop, which simply repeatedly evaluates a block until explicitly exited by some means. Other than lacking an `else` clause (because it would be unreachable), `loop` loops are semantically defined by a direct translation to `while true` loops.
+
+`while` (including `until`) and `do` loops are very similar, in that they repeatedly evaluate their body while a condition holds. `while` loops evaluate the condition first, then the loop body, then repeat, while `do` loops evaluate the loop body first, then the condition, then repeat. Thus, a `do` loop will always evaluate its body at least once. If the loop-constraint of a `while` or `do` loop is `while`, the body is evaluated if the condition evaluates to `true`, while if the loop-constraint is `until`, the body is evaluated if the condition evaluates to `false`. In the event that the loop exits because of the condition, the loop's `else` clause, if any, is executed. 
+
+`for` loops are the highest-level form of loops, and have the distinguishing feature of binding an iteration variable. The most general form is generalized for loop, which binds an iteration variable, evaluates a condition (which may be constrained by either `while` or `until`), evaluates the loop body, and then rebinds the iteration variable to the result of an iteration-expression. If no iteration-expression is provided, the iteration variable is unchanged.
+
+In the translation to substrate, `while`, `do`, and generalized `for` loops are translated to tail-recursive immediately-invoked lambda expressions.
+
+The simplest other form of `for` loop is the counting `for` loop, which iterates over a range of numbers until it reaches an upper bound. Semantically, it is defined by a straightforward translation from something like `for i = init -> bound; + incr` to `for i = init while i < bound ; i + incr`. If no increment is provided, it is assumed to be `+1` if `init <= bound` and `-1` if `init > bound`
+
+The other form is the range for loop, known in many languages as a "foreach" loop. It binds the loop variable to each element of a range in turn, where a range is any iterable type. Range for loops are semantically defined by a translation to generalized for loop which caches the end iterator and loops from the begin iterator to it, binding a local variable in the loop body to the result of dereferencing the iterator.
+
+### `result` and `yield`
+
+```bison
+result-expression  ::= 'result' [label] [expression]
+                     | 'yield' [label] [expression]
+                     | 'return' [expression]
+                     | 'break' [label]
+```
+
+Result expressions are used to exit scopes prematurely, potentially carrying a value. All result expressions, including those with operands, have type `Noreturn`. `result` simply returns to an outer scope, while `yield` suspends execution of the generator expression or coroutine it is within, allowing it to be resumed at a later point. `return` is equivalent to `result` except that it is restricted and can only return from the nearest enclosing function. `break` is equivalent to `result` except that by default it exits the nearest enclosing loop expression. `result` with no label returns from the nearest enclosing labelable scope of any kind, that is, loops, match expressions, or functions/procedures. `yield` suspends and returns from the nearest enclosing generator expression or coroutine. [N.B.: coroutines and generator expressions have yet to be operationally defined.]
+
+[Experimental: A labeled `result` can be used to exit from nested lambdas and reference-capturing local functions/procedures that meet certain restrictions, that can be summarized as maintaining a predictable stack/notional tuple state. Recursing using annotated `#[call/cc]` calls is allowed, but not if the lambda or local function/procedure potentially recurses in any other way. This is used in the language to lower loops to substrate expressions, but probably should be strongly avoided in regular code due to breaking the expected execution model.]
 
 ## Compound expressions
 
@@ -258,7 +475,7 @@ All control flow in Vellum is done with expressions, rather than statements. Thi
 | `%`      | 2     | infix    | remainder               |
 | `mod`    | 2     | infix    | modulus                 |
 
-* The unary plus operator is defined in the core language, for numeric operands, to return its operand unchanged. It exists for consistency with unary minus, better known as negation. 
+\* The unary plus operator is defined in the core language, for numeric operands, to return its operand unchanged. It exists for consistency with unary minus, better known as negation. 
 
 ### Bitwise operators
 
@@ -293,7 +510,7 @@ The logical AND and OR operators short-circuit, as in most languages.
 | `<=`     | 2     | infix    | less than or equal to    | No           |
 | `>=`     | 2     | infix    | greater than or equal to | No           |
 
-* Also known as the spaceship operator. It is used as a basis for the more usual comparison operators.
+\* Also known as the spaceship operator. It is used as a basis for the more usual comparison operators.
 
 ### Assignment Operators
 
@@ -311,20 +528,9 @@ The logical AND and OR operators short-circuit, as in most languages.
 | `/=`     | 2     | infix    | divide            |
 | `%=`     | 2     | infix    | remainder         |
 
-* Technically, the `=` and `:=` tokens are not operators, but rather syntactic elements. They cannot be used within expressions, but only in their dedicated syntactic constructs.
+\* Technically, the `=` and `:=` tokens are not operators, but rather syntactic elements. They cannot be used within expressions, but only in their dedicated syntactic constructs.
 
-### Conditional operators
-
-| operator | arity | position | meaning           |
-|----------|-------|----------|-------------------|
-| `? :`    | 3     | infix    | conditional       |
-| `?:`     | 2     | infix    | orelse*           |
-| `??`     | 2     | infix    | recovery**        |
-
-* Also known as the 'elvis' operator, binary `?:` returns its left operand if it evaluates to true, or else its right operand.
-** Similar to the "null-coalescing" operator found in many dynamic/GC languages, the `??` operator acts as a type-level conditional operator. If the left operand's type is a failure type, it evaluates and returns its right operand. Otherwise, it returns its left operand.
-
-### Other operators
+### Indirection operators
 
 | Operator | arity | position | meaning                    |
 |----------|-------|----------|----------------------------|
@@ -335,7 +541,7 @@ The logical AND and OR operators short-circuit, as in most languages.
 
 Contrasting with C's prefix `*`, the Vellum dereference operator `^` is postfix, such that all pointer-consuming operators are uniformly on the right. Also contrasting with C, the `.` operator will automatically* dereference pointers, rendering the C `->` operator redundant.
 
-* Due to UFCS, the `.` operator may find a function taking a pointer as an argument and thus it will not dereference the argument. This is usually the desired behavior anyway, but in rare instances it may be necessary to write `p^.x`, which is *actually* the direct equivalent to `->` in C. The lack of need for parentheses make a dedicated operator for this case unhelpful.
+\* Due to UFCS, the `.` operator may find a function taking a pointer as an argument and thus it will not dereference the argument. This is usually the desired behavior anyway, but in rare instances it may be necessary to write `p^.x`, which is *actually* the direct equivalent to `->` in C. The lack of need for parentheses make a dedicated operator for this case unhelpful.
 
 ### Special Operators
 
@@ -344,13 +550,26 @@ Contrasting with C's prefix `*`, the Vellum dereference operator `^` is postfix,
 | `(:`     | 1     | prefix   | begin substrate expression |
 | `:)`     | 1     | postfix  | end substrate expression   |
 | `::`     | 2     | infix    | scope resolution           |
-| `\|>`     | 2     | infix    | pipeline rewrite           |
+| `!`      | 2     | infix    | overload disambiguation    |
+| `\|>`    | 2     | infix    | pipeline rewrite           |
 | `#`      | 1     | prefix   | reflection                 |
 | `@`      | 1     | prefix   | injection                  |
 | `consume` | 1    | prefix   | destructive move           |
 | `drop`   | 1     | prefix   | end lifetime               |
+| `?:`     | 2     | infix    | orelse                     |
+| `??`     | 2     | infix    | recovery                   |
 
 The sequence `(: ... :)` is an abbreviation of, and exactly identical in meaning to, the sequence `substrate { ... }`.
+
+`::` and `!` are discriminators, rather than being operators in the conventional sense, and have the same infix syntax even within substrate expressions. `::` is used to refer to a member of a specified scope. `!` is used to disambiguate overloaded functions by determining the number of arguments to pass. This is typically useful only within substrate expressions, which otherwise pass the least number of arguments that they can to an overloaded function. The other kind of discriminator is to prefix the function name with its signature in parentheses, which is needed only when taking a reference to a function, and never when calling it.
+
+`\|>` is the pipeline rewrite operator.
+
+`#` and `@` are the reflection and injection operators, respectively.
+
+The `consume` operator is described in the section on variables. The `drop` operator is used to explicitly discard the value of an expression; this is analogous to casting to `void` in languages such as C and C++, and in the structured syntax it is typically used only to suppress warnings. In substrate expressions, however, it is an essential low-level primitive which discards the rightmost value from the notional tuple.
+
+`?:` and `??` are conditional operators, described in detail in the section on control flow.
 
 # Functions and Procedures
 
