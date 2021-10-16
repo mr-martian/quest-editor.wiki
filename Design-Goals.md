@@ -22,7 +22,7 @@ The following are things that seem really cool:
 * Queuing several edits and then applying them to a whole file
 
 
-d-us-vb (@d-us-vb)
+Dusty (@d-us-vb)
 ------
 Emacs is like a religion almost. At first, you're resentful of everything being so different. Why is paste called yank? Why is cut called kill? Why is Ctrl-F forward char and not find? Why is Ctrl-s find and not save? Why is Ctrl-x everything and not cut? And the list goes on. But then whether it's stockholm syndrome or being baptized in the Church of Emacs, you come to appreciate these differences, and have some empathy for why they exist. However, much like Martin Luther against the Pope, I'm having some doubts about the Doctrines of [Saint Ignucius](https://stallman.org/saint.html). At some point I might try compiling my own 95 theses in Disputation on the Power and Efficacy of Emacs. But for now...
 
