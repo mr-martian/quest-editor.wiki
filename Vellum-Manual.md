@@ -42,7 +42,7 @@ Additionally, instead of using `()` to invoke callables, the `call` term is used
 
 In Substrate, several flow control keywords work in different ways to how they work in structured Vellum.
 
-`if` takes as inputs `(... true-function false-function condition)`, plus whatever the environment effects of the branches are (they must be compatible). There is no `else` for `if`, it always takes exactly those inputs. `unless` has the same caveats as `if` does. `(? :)` (space required) takes `(... condition true-function false-function)` instead. `?:` and `??` both take `(... input else-function)`, where the first argument is a simple value and the latter is invokable, but otherwise work exactly the same as normal.
+`if` takes as inputs `(... condition true-function false-function)`, plus whatever the environment effects of the branches are (they must be compatible). There is no `else` for `if`, it always takes exactly those inputs. `unless` has the same caveats as `if` does. `(? :)` (space required) is exactly the same as `if`. `(?:)` and `(??)` both take `(... input else-function)`, where the first argument is a simple value and the latter is invokable, but otherwise work exactly the same as you would expect from the structured syntax.
 
 TODO: `match`
 
@@ -55,6 +55,8 @@ For result expressions, the order is changed from `'result' [label] [expression]
 ## Definitions
 
 # Types
+
+This section describes the Vellum type system.
 
 ## Builtin types
 
@@ -238,6 +240,12 @@ The most powerful way to define a new type in Vellum is the `struct`.
 
 Within the body of a `struct`, the type `This` refers to that struct. This allows for a more uniform and less noisy declaration syntax.
 
+## Type conversions
+
+Generally, conversions between unrelated types is disallowed. However, certain conversions are deemed *safe* and can be performed implicitly. For instance, integer types can be implicitly converted to wider integer types, and any type may be implicitly converted to a union type containing it. Safe conversions are pure and cannot result in a loss of data. All other conversions are considered *potentially-unsafe*, and can only occur at defined locations in the program, including converting contexts and explicit casts. Certain operators apply the potentially-unsafe conversion to `Bool` to some of their operands; in this instance the operator is said to be a converting context. This conversion is as-if a condition expression `x` were replaced with `x.as(Bool)`. Function calls can apply the object-to-reference conversion, normally performed by the unary `&` operator, to their arguments. Normally, only non-mutable references can be implicitly taken in this way, however, the `.` operator can bind a mutable reference to its object argument.
+
+Explicit casts are done with the `fn as(val, type)` reserved function. This function simply converts its argument `val` to the type `type`, and can be defined by the user for `struct`s. `as` is somewhat similar to the `new` reserved function, in that both result in a new object of a particular type. The difference is that `as` is defined in the scope of the original type, while `new` is defined in the scope of the target type. Type conversion functions should be pure; a warning is issued for the signature `proc as(val, type)`. It is an error if `as(c, Bool)` resolves to an impure function when called implicitly in a converting context.
+
 # Declarations
 
 ## Variables
@@ -252,13 +260,15 @@ var-initializer ::= '=' expression
 
 Variables are introduced by the `let` keyword. By default, variables are constant, meaning they cannot be modified after declaration. Constant variables must be initialized, while uninitialized mutable variables must have their type fully specified. The `mut` keyword can be used to declare a mutable variable, which can be modified or reassigned after declaration. The `const` keyword is used to declare a variable whose value is computed at compile-time and is usable in further compile-time computation; this differs from the meaning of the `const` reference qualifier.
 
-Variables may also be introduced by function parameters, in such instances, the syntax is similar but the `let` keyword is dropped, and initializers correspond to default arguments, and are not required for constant parameters, not are type constraints required for mutable parameters without default arguments, because the initialization of function arguments is performed by the caller. In all other respects, function parameters behave as if they were variables declared in a hypothetical scope enclosing only their declarations in order followed by, and returning the result of, the body of the function.
+Variables may also be introduced by function parameters, in such instances, the syntax is similar but the `let` keyword is dropped, initializers correspond to default arguments, are not required for constant parameters, nor are type constraints required for mutable parameters without default arguments, because the initialization of function arguments is performed by the caller. In all other respects, function parameters behave as if they were variables declared in a hypothetical scope enclosing only their declarations in order followed by, and returning the result of, the body of the function.
 
 Variables are bound to scopes and have lifetimes. The scope of a variable is the context in which its name is visible, which generally extends from immediately after its point of declaration until the end of the enclosing scope. The lifetime of a variable depends on where it is declared. At module or namespace scope, a variable's lifetime is that of the whole program. At `struct` scope, a variable's lifetime is bound to that of an instance of the enclosing `struct`. For more detail, see the section on structures.
 
 At local scope, a variable's lifetime is from when its declaration is evaluated until the scope is exited. Local variables are destroyed promptly on exit, in reverse order of declaration (as if pushed to a stack), which enables a form of automatic resource management known as RAII, or Resource Acquisition Is Initialization.
 
-Local variables, however, have the additional property that their lifetimes may be explicitly ended by the program at any point, using the `consume` operator, as long as it is unconditional, meaning there can never be an expression in which whether a variable is in scope depends on which possible path control flow took to reach it, or the program is ill-formed. This constraint is purely syntactic and does not take into account any reachability analysis the compiler may be able to perform. If a variable is `consume`d in one branch of an `if` statement, it must be `consume`d in the other as well, and the same goes for `match`. Only variables local to the body of a loop may be `consume`d within it.
+Local variables, however, have the additional property that their lifetimes, as well as scopes, may be explicitly ended by the program at any point, using the `consume` operator, as long as it is unconditional, meaning there can never be an expression in which whether a variable is in scope depends on which possible path control flow took to reach it, or the program is ill-formed.
+
+This constraint is purely syntactic and does not take into account any reachability analysis the compiler may be able to perform. If a variable is `consume`d in one branch of an `if` statement, it must be `consume`d in the other as well, and the same goes for `match`. Only variables local to the body of a loop may be `consume`d within it.
 
 The `consume` operator triggers either a destructive move, if its value is used, or else simple destruction. Unlike ordinary move operations, a variable does not need to be mutable to be `consume`d, because the variable ceases to exist after destruction. Because variable scopes begin after their complete declaration, it is possible to write
 ```
