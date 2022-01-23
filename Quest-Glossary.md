@@ -74,7 +74,9 @@ and the other, "Vellum Substrate", being a lower-level semi-independent concaten
 **Substrate** -- Substrate is the name of the concatenative programming model
 which forms the basis of Vellum's evaluation model, as well as a language for
 directly expressing programs in that model. Substrate code can be freely
-intermixed with structured Vellum code.
+intermixed with structured Vellum code. Purely substrate programs can be extremely terse
+and thus may be suitable for writing complex text transformations on the fly similar to
+emacs lisp.
 
 **Systems language** -- A systems programming language is a language intended to
 make writing freestanding programs possible. Vellum is not intended to be a
