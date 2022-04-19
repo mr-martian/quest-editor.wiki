@@ -58,6 +58,8 @@ notional tuple as input and produces a new tuple as output.
 
 **Plugin** -- a plugin is a separate binary that uses sockets to communicate with core and other editor components, hence an LSP server or nimsuggest would be considered plugins.
 
+**Quest book** -- a quest book, or simply book if context allows, is a quest extension in the form of a vellum package. Many pages of vellum make a book, many files of Vellum make a Quest book.
+
 **Scripting language** -- A scripting language is simply a language used for
 writing *scripts*. A script is a program intended to automate repetitive tasks
 that would otherwise be done by a human operator. In this sense, Any language
@@ -81,4 +83,5 @@ emacs lisp.
 **Systems language** -- A systems programming language is a language intended to
 make writing freestanding programs possible. Vellum is not intended to be a
 systems language, but rather an applications language.
+
 
