@@ -1,7 +1,7 @@
 # Introduction
 
 Vellum is best described as being a procedural language that feels very much
-like a functional language, while technically being neither. Like most modern languages, it is multi-paradigm, with
+like a functional language, while technically being neither. Like most modern languages, it is multi-paradigm, albeit with
 an intentional neglect of object-orientation. It blends elements from the
 
 * procedural
@@ -17,6 +17,17 @@ experience.
 ## Structured syntax
 
 The main way Vellum is intended to be used is via the structured syntax. It provides a rich and familiar programming experience, which should be easy to approach for most programmers. The structured syntax can represent anything that can be expressed in an applicative style, so it is possible to use Vellum entirely using the structured syntax, treating it as if it were just an ordinary procedural language with functional aspects, though with more familiarity with the language, it is expected that Substrate will be used when its properties are useful.
+
+### UFCS
+
+Vellum has uniform function call syntax. That is, `f(a)` and `a.f()` can call the same function. These rules also subsume some of the functionality of argument-dependent lookup (ADL) in C++. Specifically, given `let a : A`, and an unqualified function name `f`, the rules are as follows: [Todo: formalize these rules better.]
+* For the expression `f(a)`, look up `f` in the current scope, and then attempt to type-match it with either `a` or `&a` as the argument, in that order. If no function can be bound, look up `f` in the scope of `A`, and repeat type matching.
+* For the expression `a.f()`, look up `f` in the scope of `A`, and then attempt to type-match it with either `a`, `&a`, or `a^` as the argument, in that order. If no function can be bound, look up `f` in the current scope, ignoring variable names, and repeat type-matching.
+* For the expression `a.f`, look up `f` in the scope of `A`. If that lookup finds a function callable as `f(a)`, but does not type-check, then rewrite the expression to `a.f()`. 
+* In the case of `a.f(b)`, for any number of parameters in place of `b`, if lookup of `a.f(b)` fails, but finds a candidate function in the scope of `A` such that `a.f()` would succeed, rewrite the expression to `a.f()(b)` and retry, but do not perform this rewrite more than once.
+
+The latter two rules allow leaving off empty parentheses for function calls with `.` where it is unambiguous. [Note: These rules are very complex and will probably be altered to be simpler and more intuitive.] The rules in this section are applied after any rewriting of overloaded operator expressions into ordinary function calls, or other similar rewrites that produce unqualified names.
+
 
 ## Substrate syntax
 
@@ -103,9 +114,9 @@ let const false = Bool::false;
 let const true  = Bool::true;
 ```
 
-Except that `Bool`, `true`, and `false` are all keywords and thus this code would not be valid Vellum. (Note however that despite having a literal following the `::`, which is normally invalid syntax, `Bool::true` is a valid construct which is identical to the literal `true`.)
+Except that `Bool`, `true`, and `false` are all keywords and thus this code would not be valid Vellum. (Note however that despite having a literal following the `::`, which is normally invalid syntax, `Bool::true` is a valid construct which is identical to the unqualified literal `true`.)
 
-That is, `Bool` is an enumeration of two values which is explicitly convertible to and implicitly convertible from an underlying one-bit unsigned integer type and, in fact, any other integer type as well.
+That is, `Bool` is an enumeration of two values which is explicitly convertible to and from an underlying one-bit unsigned integer type and, in fact, explicitly or contextually convertible from any integer type at all, and from optional or optional-semantic types as well.
 
 ### Byte
 
@@ -115,7 +126,7 @@ The type `Byte` is the type of raw memory.
 
 Vellum has 3 reference type categories, which are spelled `&T` (reference to `T`), `&mut T` (mutable reference to `T`), and `&const T` (reference to immutable `T`). Both `&mut T` and `&const T` can be implicitly converted to `&T`, but the reverse conversions are impossible. Additionally, an lvalue of type `T` can be implicitly converted to `&T` (or `&const T` if valid) in certain situations, such as function calls, but not to `&mut T`. The unary prefix `&` operator may be used on an lvalue of type `T` to obtain a `&mut T`.
 
-Vellum also distinguishes between references to scalar (non-array) types (`&T`), array types of fixed bound (`&[N]T`), and array types of unknown or dynamic bound (`&[*]T`), as well as (for multidimensional arrays) combinations of the latter two. For scalar references, the unary postfix `^` operator may be used on any kind of reference to obtain an lvalue of the same mutability. The `.` operator may implicitly dereference a scalar pointer when looking up the name to bind. No other operations are defined.
+Vellum also distinguishes between references to scalar (non-array) types (`&T`), array types of fixed bound (`&[N]T`), and array types of unknown or dynamic bound (`&[]T`), as well as (for multidimensional arrays) combinations of the latter two. For scalar references, the unary postfix `^` operator may be used on any kind of reference to obtain an lvalue of the same mutability. The `.` operator may implicitly dereference a scalar pointer when looking up the name to bind. No other operations are defined.
 
 For array references, the postfix `[]` operator can be used to index the referenced array and yield an lvalue referring to an element thereof. Additionally, pointer arithmetic may be performed on array references. No other operations are defined. The `.` operator may be used on array references when the called function acts on the reference itself, but not when the called function acts on the element type. That is, `pa.f` will never call `pa[0].f`.
 
@@ -242,23 +253,30 @@ Within the body of a `struct`, the type `This` refers to that struct. This allow
 
 ## Type conversions
 
-Generally, conversions between unrelated types is disallowed. However, certain conversions are deemed *safe* and can be performed implicitly. For instance, integer types can be implicitly converted to wider integer types, and any type may be implicitly converted to a union type containing it. Safe conversions are pure and cannot result in a loss of data. All other conversions are considered *potentially-unsafe*, and can only occur at defined locations in the program, including converting contexts and explicit casts. Certain operators apply the potentially-unsafe conversion to `Bool` to some of their operands; in this instance the operator is said to be a converting context. This conversion is as-if a condition expression `x` were replaced with `x.as(Bool)`. Function calls can apply the object-to-reference conversion, normally performed by the unary `&` operator, to their arguments. Normally, only non-mutable references can be implicitly taken in this way, however, the `.` operator can bind a mutable reference to its object argument.
+Generally, conversions between unrelated types is disallowed. However, certain conversions are deemed *safe* and can be performed implicitly. For instance, integer types can be implicitly converted to wider integer types, and any type may be implicitly converted to a union type containing it. Safe conversions are pure and cannot result in a loss of data. All other conversions are considered *potentially-unsafe*, and can only occur at defined locations in the program, including converting contexts and explicit casts. Certain operators apply the potentially-unsafe conversion to `Bool` to some of their operands; in this instance the operator is said to be a converting context. This conversion is as-if a condition expression `x` were replaced with `x.cast(Bool)`. Function calls can apply the object-to-reference conversion, normally performed by the unary `&` operator, to their arguments.
 
-Explicit casts are done with the `fn as(val, type)` reserved function. This function simply converts its argument `val` to the type `type`, and can be defined by the user for `struct`s. `as` is somewhat similar to the `new` reserved function, in that both result in a new object of a particular type. The difference is that `as` is defined in the scope of the original type, while `new` is defined in the scope of the target type. Type conversion functions should be pure; a warning is issued for the signature `proc as(val, type)`. It is an error if `as(c, Bool)` resolves to an impure function when called implicitly in a converting context.
+Explicit casts are done with the `fn as(val, type)` and `fn cast(val, type)` reserved functions. They are identical except that `as` shall be safe, as described above, and may be considered for implicit type conversions. They simply convert their argument `val` to the type `type`, and can be defined by the user for `struct`s. `as` and `cast` are somewhat similar to the `new` reserved function, in that both result in a new object of a particular type. The difference is that `as` and `cast` are defined in the scope of the original type, while `new` is defined in the scope of the target type. Type conversion functions should be pure; a warning is issued for declaring either function with the signature `proc (val, type)`. It is an error if `c.cast(Bool)` resolves to an impure function when called implicitly in a converting context.
 
 # Declarations
 
 ## Variables
 
 ```bison
-var-declaration ::= 'let' ['const'] var-definition var-initializer ';'
-                  | 'let' 'mut' var-definition [var-initializer] ';'
-var-definition  ::= var-name [':' type-constraint]
-var-initializer ::= '=' expression
-                  | braced-initializer
+var-declaration    ::= 'let' var-definition var-initializer ';'
+                     | 'let' 'const' var-definition var-initializer ';'
+                     | 'let' 'mut' var-definition [var-initializer] ';'
+var-definition     ::= var-name [':' type-constraint]
+var-initializer    ::= equal-initializer | braced-initializer
+equal-initializer  ::= '=' expression
+braced-initializer ::= '{' expression-list '}'
+
+(* no mutable global variables *)
+global-var-declaration ::= 'let' var-definition var-initializer ';'
+                         | 'let' 'const' var-definition var-initializer ';'
+
 ```
 
-Variables are introduced by the `let` keyword. By default, variables are constant, meaning they cannot be modified after declaration. Constant variables must be initialized, while uninitialized mutable variables must have their type fully specified. The `mut` keyword can be used to declare a mutable variable, which can be modified or reassigned after declaration. The `const` keyword is used to declare a variable whose value is computed at compile-time and is usable in further compile-time computation; this differs from the meaning of the `const` reference qualifier.
+Variables are introduced by the `let` keyword. By default, variables are constant, meaning they cannot be modified after declaration. Constant variables must be initialized, while uninitialized mutable variables must have their type fully specified. The `mut` keyword can be used to declare a mutable variable, which can be modified or reassigned after declaration. The `const` keyword is used to declare a variable whose value is computed at compile-time and is usable in further compile-time computation; this differs from the meaning of the `const` reference qualifier. Variables at module or namespace scope may not be declared with the `mut` qualifier.
 
 Variables may also be introduced by function parameters, in such instances, the syntax is similar but the `let` keyword is dropped, initializers correspond to default arguments, are not required for constant parameters, nor are type constraints required for mutable parameters without default arguments, because the initialization of function arguments is performed by the caller. In all other respects, function parameters behave as if they were variables declared in a hypothetical scope enclosing only their declarations in order followed by, and returning the result of, the body of the function.
 
@@ -276,7 +294,7 @@ let mut a : i32;
 a := 1;
 let a = consume a;
 ```
-which has the effect of replacing the mutable variable `a` with a constant variable also named `a`, having the same value. At a higher level, it may be described as dropping the mutability of `a`, and 'finalizing' its value. 
+which has the effect of replacing the mutable variable `a` with a constant variable also named `a`, having the same value. At a higher level, it may be described as dropping the mutability of `a`, and 'finalizing' its value. [Note: may consider replacing this feature with an explicit 'finalize' feature.]
 
 ## Functions and closures
 
@@ -379,62 +397,62 @@ case-specifier ::= 'case' primary-expression [case-specifier]
 ```bison
 (* All loops can be labeled, allowing for named multi-level break *)
 loop-expression ::=
-	(* See below for examples *)
-	'for' [label] for-loop-header block ['else' expression]
-	(* while and do-while loops:
-	  while keepgoing() { go() }
-	  do { go() } until stop();
-	*)
-	| loop-constraint [label] expression block ['else' expression]
-	| 'do' [label] block loop-constraint expression (';' | ['else' expression])
-	(* infinite loop:
-	  loop {
-	    go();
-	    break if stop()
-	    go();
-	  }
-	  'loop' loops have no else because they have no condition that can be false
-	*)
-	| 'loop' [label] block
+    (* See below for examples *)
+    'for' [label] for-loop-header block ['else' expression]
+    (* while and do-while loops:
+      while keepgoing() { go() }
+      do { go() } until stop();
+    *)
+    | loop-constraint [label] condition block ['else' expression]
+    | 'do' [label] block loop-constraint condition (';' | ['else' expression])
+    (* infinite loop:
+      loop {
+        go();
+        break if stop()
+        go();
+      }
+      'loop' loops have no else because they have no condition that can be false
+    *)
+    | 'loop' [label] block
 
 for-loop-header ::=
-	(* iteration:
-	  for i in range { print(i) }
-	*)
-	  var-definition 'in' expression
-	(* counting:
-	  //count 0 to 9
-	  for i = 0 -> 10        { print(i) }
-	  // count 10 to 1
-	  for i = 10 ; -1        { print(i) }
-	  // count -10 to 8 by 2s
-	  for i = -10 -> 10 ; +2 { print(i) }
-	*)
-	| loop-var-init ['->' expression]
-	  [';' ('+' | '-') integer-literal]
-	(* counting from 0:
-	  // count 0 to 9
-	  for i -> 10 { print(i) }
-	*)
-	| ['mut'] var-definition
-	  [';' ('+' | '-') integer-literal]
-	(* generalized for loop:
-	  for i = 10      while i > 1      ; i / 2    { print(i) }
-	  for i = begin() while i != end() ; i.next() { print(i) }
-	*)
-	| loop-var-init loop-constraint
-	  [';' expression]
+    (* iteration:
+      for i in range { print(i) }
+    *)
+      var-definition 'in' expression
+    (* counting:
+      //count 0 to 9
+      for i = 0 -> 10        { print(i) }
+      // count 10 to 1
+      for i = 10 ; -1        { print(i) }
+      // count -10 to 8 by 2s
+      for i = -10 -> 10 ; +2 { print(i) }
+    *)
+    | loop-var-init ['->' expression]
+      [';' ('+' | '-' | ) integer-literal]
+    (* counting from 0:
+      // count 0 to 9
+      for i -> 10 { print(i) }
+    *)
+    | ['mut'] var-definition
+      [';' ('+' | '-' | ) integer-literal]
+    (* generalized for loop:
+      for i = 10      while i > 1      ; i / 2    { print(i) }
+      for i = begin() while i != end() ; i.next() { print(i) }
+    *)
+    | loop-var-init loop-constraint
+      [';' expression]
 
 loop-constraint ::= 'while'
                   (* equivalent to `while not` *)
                   | 'until'
-loop-var-init   ::= ['mut'] var-definition '=' expression | '_'
-
-loop-exit-expression ::= 'continue' [label]
-                       | 'end' [label]
-                       | 'break' [label]
+loop-var-init ::= ['mut'] var-definition equal-initializer
+                | '_'
 label ::= ':' identifier
         | ':' ('for' | 'while' | 'do' | 'loop')
+
+condition ::= expression
+            | 'let' var-definition equal-initializer
 ```
 
 There are four basic types of loop expressions: `loop`, `while`, `do`, and `for` loops. Any kind of loop can be labeled, which allows `continue`, `end`, and `result`-based expressions to be linked to specific loops despite nesting. The identifiers used for labels do not share a namespace with local variables, but may not be the same as any enclosing label or function/procedure name. Unlike in other cases, the last expression in a loop body is not used as the result of the loop, because it may be evaluated arbitrarily many times. Instead, the result of a loop expression can be provided via either the operand of a `result` expression, or it is provided by evaluating an `else` clause attached to the loop. If there is no `else` clause, it is as if one simply containing `None` were present.
@@ -446,6 +464,8 @@ The simplest kind of loop is the `loop`-loop, which simply repeatedly evaluates 
 `while` (including `until`) and `do` loops are very similar, in that they repeatedly evaluate their body while a condition holds. `while` loops evaluate the condition first, then the loop body, then repeat, while `do` loops evaluate the loop body first, then the condition, then repeat. Thus, a `do` loop will always evaluate its body at least once. If the loop-constraint of a `while` or `do` loop is `while`, the body is evaluated if the condition evaluates to `true`, while if the loop-constraint is `until`, the body is evaluated if the condition evaluates to `false`. In the event that the loop exits because of the condition, the loop's `else` clause, if any, is executed. 
 
 `for` loops are the highest-level form of loops, and have the distinguishing feature of binding an iteration variable. The most general form is generalized for loop, which binds an iteration variable, evaluates a condition (which may be constrained by either `while` or `until`), evaluates the loop body, and then rebinds the iteration variable to the result of an iteration-expression. If no iteration-expression is provided, the iteration variable is unchanged.
+
+For `while` loops, the condition can be either an expression or a variable declaration, in the latter case, the variable is initialized once and lives until the end of the loop's associated `else` expression, and its value is used as the expression for the loop condition. For `do` loops, which check their condition at the end of the body, as well as `loop` loops, which do not check any condition, a declaration can be inserted before the body, but it is not implicitly used as the condition.
 
 In the translation to substrate, `while`, `do`, and generalized `for` loops are translated to tail-recursive immediately-invoked lambda expressions.
 
@@ -459,7 +479,7 @@ The other form is the range for loop, known in many languages as a "foreach" loo
 result-expression  ::= 'result' [label] [expression]
                      | 'yield' [label] [expression]
                      | 'return' [expression]
-                     | 'break' [label]
+                     | 'break' [label] [expression]
 ```
 
 Result expressions are used to exit scopes prematurely, potentially carrying a value. All result expressions, including those with operands, have type `Noreturn`. `result` simply returns to an outer scope, while `yield` suspends execution of the generator expression or coroutine it is within, allowing it to be resumed at a later point. `return` is equivalent to `result` except that it is restricted and can only return from the nearest enclosing function. `break` is equivalent to `result` except that by default it exits the nearest enclosing loop expression. `result` with no label returns from the nearest enclosing labelable scope of any kind, that is, loops, match expressions, or functions/procedures. `yield` suspends and returns from the nearest enclosing generator expression or coroutine. [N.B.: coroutines and generator expressions have yet to be operationally defined.]
@@ -580,6 +600,10 @@ The sequence `(: ... :)` is an abbreviation of, and exactly identical in meaning
 The `consume` operator is described in the section on variables. The `drop` operator is used to explicitly discard the value of an expression; this is analogous to casting to `void` in languages such as C and C++, and in the structured syntax it is typically used only to suppress warnings. In substrate expressions, however, it is an essential low-level primitive which discards the rightmost value from the notional tuple.
 
 `?:` and `??` are conditional operators, described in detail in the section on control flow.
+
+## Custom operators
+
+Custom operators may be declared by operator declarations, which assign a fixity and precedence to a particular custom operator.
 
 # Functions and Procedures
 
