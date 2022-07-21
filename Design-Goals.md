@@ -24,9 +24,16 @@ The following are things that seem really cool:
 
 Dusty (@d-us-vb)
 ------
-Emacs is like a religion almost. At first, you're resentful of everything being so different. Why is paste called yank? Why is cut called kill? Why is Ctrl-F forward char and not find? Why is Ctrl-s find and not save? Why is Ctrl-x everything and not cut? And the list goes on. But then whether it's stockholm syndrome or being baptized in the Church of Emacs, you come to appreciate these differences, and have some empathy for why they exist. However, much like Martin Luther against the Pope, I'm having some doubts about the Doctrines of [Saint Ignucius](https://stallman.org/saint.html). At some point I might try compiling my own 95 theses in Disputation on the Power and Efficacy of Emacs. But for now...
+## My Text Editing Journey
 
-I'm just aiming to fix ~~some~~ ~~most~~ all of the annoying features of Emacs.*
+Context in the first paragraph, but you can skip to the second paragraph if you want.
+
+The First text editor I used extensively was Atom. It worked pretty well. I never got into its hackability. Ultimately, its memory and power-hungriness irritated me enough to find an alternative. Emacs was my next thing. Hearing some gurus rave about it on Quora led me to believe it would solve nearly all my problems! They were right, but not it would be a rocky road. I went through three cycles of love and disappointment before settling on Emacs as the only possible editor to suit my needs. Ultimately, the discovery of using the side of your hand to push control is what saved me. No Emacs pinky ever again. [Thanks, Xah!](http://xahlee.info/emacs/emacs/emacs_pinky.html) <- _Applicable for **everyone** not just Emacs users!_ What keeps in Emacs is Org mode. There just isn't anything else out there like it. It truly does as Neil Stevenson writes (paraphrasing): _it is as the sun to the stars_.
+
+## Emacs: the good, the bad, the ugly
+Emacs is like a religion almost. At first, you're resentful of everything being so different. Why is paste called yank? Why is cut called kill? Why is Ctrl-F forward char and not find? Why is Ctrl-s find and not save? Why is Ctrl-x everything and not cut? And the list goes on. But then whether it's stockholm syndrome or being baptized in the Church of Emacs, you come to appreciate these differences, and have some empathy for why they exist. However, much like Martin Luther against the Pope, I'm having some doubts about the Doctrines of [Saint Ignucius](https://stallman.org/saint.html). At some point I might try compiling my own 95 theses in Disputation on the Power and Efficacy of Emacs. 
+
+### Annoying "features" of Emacs
 
 * Very steep learning curve
 * Unpredictable "easy customization interface"
@@ -36,13 +43,13 @@ I'm just aiming to fix ~~some~~ ~~most~~ all of the annoying features of Emacs.*
 * Single-threaded: One misbehaving extension can cause Emacs to crash.
 * ~~Requires an awakening.~~
 
-Some ideas for how to fix these problems:
+### Some ideas on how to fix these issues
 * More intuitive defaults for whoever wants to learn it (options for MS-DOS vs. Emacs vs. Vim style standard shortcuts)
 * Keyboard layout agnosticism if people want to use ergonomic vim bindings with Dvorak or something like that.
 * Drastically improved GUI and mouse support (while maintaining 100% keyboard driven-ness), like following conventional GUI design principles.
-* Better official tutorial and documentation geared towards beginners.
+* Better official tutorial and documentation geared towards beginners. (But SystemCrafters might have spurred a revival).
 * Include by default a number of convenience features/plugins: something similar to Treemacs, Helm and which-key, while also including Dired and Org.
-* Provide a better customization interface that behaves more intuitively
+* Provide a better customization interface that behaves more intuitively.
   * Font face priority more explicit, better warnings for conflicting styles
 * Use an extension language with more procedural syntax.
 * Easy access to the syntax highlighting markup AST (so you can see what the parser is actually doing, so you can set variable width faces for Markdown and Org properly)
@@ -50,7 +57,7 @@ Some ideas for how to fix these problems:
 * Built-in use-package support 
   * use-package is an Emacs extension to the default package management system that checks for installed packages, installs them automatically if they're missing, and prevents them from being loaded before you use them, which can speed up start time by quite a bit. but getting it set up is confusing for something that should _just work_. When you migrate to a new Android or iOS phone, it asks you if you want to reinstall all of the apps associated with your account. Instead, just have installed plugins be in your key-value config app, and it can automatically configure your instance to be exactly the way you want it regardless of underlying operating system.
 
-But don't throw the baby out with the bath water.
+### But don't throw the baby out with the bath water
 There are many things that Emacs got very right (and I would love to include):
 * graduated complexity
   * use as much or as little as you want. You can learn the basic editing commands and let all the major/minor mode hooks be handled by the default configuration. The experience isn't great, but it's better than Notepad or TextEdit.
@@ -60,11 +67,13 @@ There are many things that Emacs got very right (and I would love to include):
 * The flexibility to display in a comprehensible format many kinds of data
   * you can view and edit binaries with `hexl-mode`
   * you can view pictures and bitmaps inline with text (extremely useful when writing papers with figures).
+  * you can do file-management tasks with dired (mainly editing directories as plaintext)
 
 Other (maybe) intriguing ideas:
 * Arbitrarily nestable tab or window groups
-* 1-to-1 command to GUI event correspondence.
-* Design Core like a mini-game engine, but limit execution to 1 frame/16 ms. 
+* 1-to-1 command to GUI event correspondence (might be difficult with mouse and trackpad events).
+* Design Core like a mini-game engine, but limit execution to 1 frame/16 ms to conserve computer time.
+  * Use Entity-Component-System to keep things modular.
 
 My ultimate goal, however, is to use this editor as the framework for several other programs I would otherwise write as terminal tools with ncurses (A world-building/novel outlining tool, conlanging toolkit). But a lot of these are things that would be great to interact with each other. So rather than write some obtuse ipc protocol, why not just work on an extensible text editor with a plugin interface that lets me do just that? 
 
