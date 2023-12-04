@@ -13,3 +13,10 @@ a. Backwards and forwards compatibility? Should the protocol be backwards compat
 
 b. Should the protocol be network transparent so Quest Core may operate on a server and be accessed either via LAN or WAN?
 
+c. does Core hold some shell state internally, or only send layout commands to Shell to process, and then the protocol has a querying feature to find out the current state of shell? 
+
+Todo: brainstorm then define the state or kind of state that Shell is to maintain.
+
+## Rational
+
+Quest Core handles all non-display processing in order to keep things simpler in the frontend. Frontend work is typically quite onerous, and so separating these two will likely increase system stability, as well as improve overall code comprehensibility.
