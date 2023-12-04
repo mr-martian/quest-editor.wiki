@@ -10,5 +10,6 @@ There is currently a discussion under way concerning the protocol as well as the
 Discussion yet to be had:
 
 a. Backwards and forwards compatibility? Should the protocol be backwards compatible for all history, or should we adopt a major/minor versioning system, locking together eras of versions of Core and Shell? Should the protocol support feature presence arbitration to determine if either a shell or a version of Core doesn't support features of one or the other, but find some common ground so that the system will at least be usable?
+
 b. Should the protocol be network transparent so Quest Core may operate on a server and be accessed either via LAN or WAN?
 
