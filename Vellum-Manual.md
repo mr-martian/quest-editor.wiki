@@ -1,8 +1,7 @@
 # Introduction
 
 Vellum is best described as being a procedural language that feels very much
-like a functional language, while technically being neither. Like most modern languages, it is multi-paradigm, albeit with
-an intentional neglect of object-orientation. It blends elements from the
+like a functional language, while technically being neither. Like most modern languages, it is multi-paradigm, albeit with an intentional neglect of object-orientation at the language level. It blends elements from the
 
 * procedural
 * functional
